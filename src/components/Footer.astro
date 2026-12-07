@@ -1,5 +1,9 @@
 ---
 import { provinces } from '../data/provinces';
+
+const featuredProvinces = ['sichuan', 'guangdong', 'shaanxi', 'hunan', 'yunnan', 'beijing']
+  .map((slug) => provinces.find((province) => province.slug === slug))
+  .filter((province) => province !== undefined);
 ---
 
 <footer class="site-footer" data-pagefind-ignore>
@@ -14,7 +18,7 @@ import { provinces } from '../data/provinces';
           </span>
         </a>
         <p>An English-language guide to what to eat, how to cook it, and where to try it across China.</p>
-        <p class="site-footer__prototype">Prototype edition · Restaurant details are not yet verified.</p>
+        <p class="site-footer__prototype">Editorial edition · Restaurant details are being verified individually.</p>
       </div>
 
       <div class="site-footer__column">
@@ -27,9 +31,10 @@ import { provinces } from '../data/provinces';
 
       <div class="site-footer__column">
         <h2>By region</h2>
-        {provinces.map((province) => (
+        {featuredProvinces.map((province) => (
           <a href={`/provinces/${province.slug}/`}>{province.name}</a>
         ))}
+        <a href="/provinces/">All 34 regions</a>
       </div>
 
       <div class="site-footer__column">

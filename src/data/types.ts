@@ -1,8 +1,14 @@
-export type DataStatus = 'seed' | 'verified';
+export type DataStatus = 'seed' | 'editorial' | 'verified';
 
 export type FaqItem = {
   q: string;
   a: string;
+};
+
+export type DishHighlight = {
+  name: string;
+  nameZh: string;
+  note: string;
 };
 
 export type Province = {
@@ -15,11 +21,16 @@ export type Province = {
   intro: string[];
   cuisineTags: string[];
   signatureDishSlugs: string[];
+  dishHighlights: DishHighlight[];
   citySlugs: string[];
   heroImage: string;
   heroAlt: string;
   heroCreditFile: string;
   bestSeason: string;
+  atTable: {
+    title: string;
+    body: string;
+  };
   faq: FaqItem[];
   lastReviewed: string;
   dataStatus: DataStatus;
@@ -36,8 +47,13 @@ export type City = {
   heroImage: string;
   heroAlt: string;
   heroCreditFile: string;
+  plan: {
+    title: string;
+    body: string;
+  };
   quickFacts: { label: string; value: string }[];
   topDishSlugs: string[];
+  mustEat: DishHighlight[];
   restaurantSlugs: string[];
   neighborhoods: { name: string; description: string }[];
   practicalTips: string[];

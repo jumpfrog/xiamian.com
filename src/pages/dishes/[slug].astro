@@ -140,7 +140,7 @@ const title = dish.recipe
         <div class="page-hero__meta">
           <span class="tag">{dish.spiceLevel === 0 ? 'Not spicy' : `Spice ${dish.spiceLevel}/5`}</span>
           <span class="tag">{dish.recipe ? 'Home recipe available' : 'Restaurant-only dish'}</span>
-          <span class="tag">{dish.dataStatus === 'seed' ? 'Seed content' : 'Verified'}</span>
+          <span class="tag">{dish.dataStatus === 'verified' ? 'Field-verified' : 'Editorial draft'}</span>
         </div>
         <div class="hero-aside">
           <span class="hero-aside__item">
@@ -217,7 +217,7 @@ const title = dish.recipe
             <p class="eyebrow">Where to eat</p>
             <h2>Places associated with {dish.name}.</h2>
             <p class="copy">
-              These prototype listings point to restaurants whose menus or reputations are linked
+              These restaurant research notes point to places whose menus or reputations are linked
               to the dish. None has yet passed an on-the-ground verification.
             </p>
             {restaurants.length > 0 ? (
@@ -227,7 +227,7 @@ const title = dish.recipe
             ) : (
               <div class="filter-empty">
                 <h3>No restaurant note for this dish yet.</h3>
-                <p>Use the city guide to browse the current prototype shortlist.</p>
+                <p>Use the city guide to browse the current shortlist.</p>
                 <a class="btn btn--secondary btn--small" href={`/provinces/${province.slug}/${city.slug}/#where-to-eat`}>
                   Open the {city.name} guide
                 </a>

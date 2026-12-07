@@ -58,7 +58,7 @@ const schema: SchemaNode[] = [
 
 <BaseLayout
   title={`${restaurant.name}: What to Order & What to Verify`}
-  description={`${restaurant.name} (${restaurant.nameZh}) in ${city.name}: prototype restaurant note, likely must-order dishes and a clear verification status.`}
+  description={`${restaurant.name} (${restaurant.nameZh}) in ${city.name}: restaurant research note, likely must-order dishes and a clear verification status.`}
   image={restaurant.image}
   imageAlt={restaurant.imageAlt}
   type="article"
@@ -83,7 +83,7 @@ const schema: SchemaNode[] = [
         <div class="page-hero__meta">
           <span class="tag">Price {restaurant.priceRange}</span>
           <span class="tag">Needs review</span>
-          <span class="tag">Seed listing</span>
+          <span class="tag">Research note</span>
         </div>
         <div class="hero-aside">
           <span class="hero-aside__item">
@@ -121,7 +121,7 @@ const schema: SchemaNode[] = [
         </svg>
         <p>
           <strong>Do not rely on this listing for a visit yet.</strong> The venue name and likely
-          order are seed data. We have not confirmed a branch, street address, opening hours,
+          order are editorial research leads. We have not confirmed a branch, street address, opening hours,
           menu, prices or current quality. No advertising is displayed on this page while the
           listing remains unverified.
         </p>
@@ -241,7 +241,7 @@ const schema: SchemaNode[] = [
           <section class="content-section">
             <div class="overview-layout">
               <div>
-                <p class="eyebrow">Nearby seed notes</p>
+                <p class="eyebrow">Nearby research notes</p>
                 <h2>More places to compare in {city.name}.</h2>
                 <div class="nearby-list">
                   {nearby.map((item) => (
@@ -264,7 +264,7 @@ const schema: SchemaNode[] = [
           <div class="verification-panel">
             <p class="eyebrow">Verification</p>
             <h2>Needs review</h2>
-            <p><strong>Status:</strong> Prototype seed listing</p>
+            <p><strong>Status:</strong> Editorial research note</p>
             <p><strong>Last checked:</strong> {formatDate(restaurant.lastVerified)}</p>
             <p><strong>Editorial treatment:</strong> Not yet a recommendation; no ads shown.</p>
             <a class="text-link" href="/corrections/">Send an update <span aria-hidden="true">→</span></a>

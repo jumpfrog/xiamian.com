@@ -94,7 +94,7 @@ export function provinceArticleSchema(province: Province, path: string): SchemaN
     '@type': 'Article',
     headline: `${province.name} Food Guide`,
     description: province.intro[0],
-    image: absoluteImageUrl(province.heroImage),
+    ...(province.heroImage ? { image: absoluteImageUrl(province.heroImage) } : {}),
     dateModified: province.lastReviewed,
     inLanguage: 'en',
     mainEntityOfPage: absoluteUrl(path),
@@ -212,6 +212,6 @@ export function restaurantSchema(restaurant: Restaurant, path: string): SchemaNo
       addressCountry: 'CN'
     },
     disambiguatingDescription:
-      'Prototype seed listing. Address, hours and current service have not been independently verified.'
+      'Editorial research listing. Address, hours and current service have not been independently verified.'
   };
 }

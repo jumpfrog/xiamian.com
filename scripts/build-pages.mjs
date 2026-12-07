@@ -59,7 +59,7 @@ run(
 
 if (existsSync(imagesDirectory)) {
   rmSync(imagesDirectory, { recursive: true, force: true });
-  console.log('\nRemoved dist/images; image files belong in R2, not Cloudflare Pages.');
+  console.log('\nRemoved dist/images; image files belong in R2, not the static build.');
 }
 
 run(
@@ -67,6 +67,7 @@ run(
   path.resolve('node_modules/pagefind/lib/runner/bin.cjs'),
   ['--site', dist]
 );
+run('Auditing content similarity', path.resolve('scripts/audit-content.mjs'));
 
 const htmlFiles = walk(dist).filter((file) => file.endsWith('.html'));
 const leakedFiles = [];
@@ -83,7 +84,7 @@ for (const file of htmlFiles) {
 }
 
 if (existsSync(imagesDirectory)) {
-  throw new Error('dist/images still exists after the Pages build.');
+  throw new Error('dist/images still exists after the production build.');
 }
 if (leakedFiles.length > 0) {
   throw new Error(
@@ -99,4 +100,4 @@ if (imageReferences === 0) {
 console.log(`\nPages build ready for ${imageBase}`);
 console.log(`HTML pages: ${htmlFiles.length}`);
 console.log(`R2 image references: ${imageReferences}`);
-console.log('Pages output contains HTML, search assets and metadata only.');
+console.log('Static output contains HTML, search assets and metadata only.');

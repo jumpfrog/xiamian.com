@@ -13,6 +13,7 @@
     "prebuild": "npm run images",
     "build": "astro build && pagefind --site dist",
     "build:pages": "node scripts/build-pages.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

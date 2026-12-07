@@ -32,3 +32,18 @@ export function listWithAnd(items: string[]): string {
 export function pluralize(count: number, singular: string, plural = `${singular}s`): string {
   return `${count} ${count === 1 ? singular : plural}`;
 }
+
+export function metaDescription(value: string, maxLength = 158): string {
+  const text = value.replace(/\s+/g, ' ').trim();
+  if (text.length <= maxLength) {
+    return text;
+  }
+
+  const clipped = text.slice(0, maxLength - 1);
+  const boundary = clipped.lastIndexOf(' ');
+  const stem = (boundary >= Math.floor(maxLength * 0.65) ? clipped.slice(0, boundary) : clipped)
+    .replace(/[.,;:!?—–-]+$/, '')
+    .trim();
+
+  return `${stem}…`;
+}

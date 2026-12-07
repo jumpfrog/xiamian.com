@@ -2,6 +2,7 @@
 import type { City } from '../data/types';
 import { getDish } from '../data/dishes';
 import { imageDimensions, imageSrcSet, imageUrl } from '../lib/images';
+import RegionPlate from './RegionPlate.astro';
 
 interface Props {
   city: City;
@@ -10,28 +11,36 @@ interface Props {
 
 const { city, eager = false } = Astro.props;
 const size = imageDimensions(city.heroImage);
-const dishes = city.topDishSlugs.slice(0, 3).map(getDish).filter((dish) => dish !== undefined);
+const linkedDishes = city.topDishSlugs.map(getDish).filter((dish) => dish !== undefined);
+const dishNames = [
+  ...linkedDishes.map((dish) => dish.name),
+  ...city.mustEat.map((dish) => dish.name)
+].slice(0, 3);
 ---
 
 <a class="city-card" href={`/provinces/${city.provinceSlug}/${city.slug}/`}>
   <div class="city-card__media">
-    <img
-      src={imageUrl(city.heroImage)}
-      alt={city.heroAlt}
-      width={size.width}
-      height={size.height}
-      srcset={imageSrcSet(city.heroImage)}
-      sizes="(max-width: 760px) calc(100vw - 28px), 50vw"
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
+    {city.heroImage ? (
+      <img
+        src={imageUrl(city.heroImage)}
+        alt={city.heroAlt}
+        width={size.width}
+        height={size.height}
+        srcset={imageSrcSet(city.heroImage)}
+        sizes="(max-width: 760px) calc(100vw - 28px), 50vw"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <RegionPlate name={city.name} nameZh={city.nameZh} eyebrow="City guide" size="card" />
+    )}
   </div>
   <div class="city-card__body">
     <p class="eyebrow">City guide</p>
     <h3>{city.name} <span>{city.nameZh}</span></h3>
     <p>{city.tagline}</p>
     <div class="city-card__dishes">
-      {dishes.map((dish) => <span>{dish.name}</span>)}
+      {dishNames.map((name) => <span>{name}</span>)}
     </div>
     <span class="text-link">Plan what to eat <span aria-hidden="true">→</span></span>
   </div>

@@ -2,6 +2,7 @@
 import type { Province } from '../data/types';
 import { getDish } from '../data/dishes';
 import { imageDimensions, imageSrcSet, imageUrl } from '../lib/images';
+import RegionPlate from './RegionPlate.astro';
 
 interface Props {
   province: Province;
@@ -10,24 +11,36 @@ interface Props {
 
 const { province, eager = false } = Astro.props;
 const size = imageDimensions(province.heroImage);
-const signatureDishes = province.signatureDishSlugs
-  .slice(0, 3)
+const linkedDishes = province.signatureDishSlugs
   .map(getDish)
   .filter((dish) => dish !== undefined);
+const dishNames = [
+  ...linkedDishes.map((dish) => dish.name),
+  ...province.dishHighlights.map((dish) => dish.name)
+].slice(0, 3);
 ---
 
 <a class="province-card" href={`/provinces/${province.slug}/`} data-region={province.region}>
   <div class="province-card__media">
-    <img
-      src={imageUrl(province.heroImage)}
-      alt={province.heroAlt}
-      width={size.width}
-      height={size.height}
-      srcset={imageSrcSet(province.heroImage)}
-      sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 960px) 50vw, 33vw"
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
+    {province.heroImage ? (
+      <img
+        src={imageUrl(province.heroImage)}
+        alt={province.heroAlt}
+        width={size.width}
+        height={size.height}
+        srcset={imageSrcSet(province.heroImage)}
+        sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 960px) 50vw, 33vw"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <RegionPlate
+        name={province.name}
+        nameZh={province.nameZh}
+        eyebrow={province.region}
+        size="card"
+      />
+    )}
     <span class="province-card__index">{province.region}</span>
   </div>
   <div class="province-card__body">
@@ -37,7 +50,7 @@ const signatureDishes = province.signatureDishSlugs
     </div>
     <p>{province.tagline}</p>
     <div class="province-card__dishes">
-      {signatureDishes.map((dish) => <span>{dish.name}</span>)}
+      {dishNames.map((name) => <span>{name}</span>)}
     </div>
     <span class="text-link">Explore {province.name} <span aria-hidden="true">→</span></span>
   </div>

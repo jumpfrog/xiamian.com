@@ -28,7 +28,7 @@ interface Props {
 const {
   title,
   description,
-  image = '/images/dan-dan.jpg',
+  image,
   imageAlt = 'Dan dan noodles in a bowl',
   type = 'website',
   noindex = false,
@@ -41,7 +41,7 @@ const {
 
 const documentTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
-const socialImageUrl = absoluteUrl(imageUrl(image));
+const socialImageUrl = image ? absoluteUrl(imageUrl(image)) : undefined;
 const loadAdsense = import.meta.env.PROD && allowAds && !noindex;
 const pageSchema = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const graph = [organizationSchema(), websiteSchema(), ...pageSchema];
@@ -73,14 +73,22 @@ const jsonLd = JSON.stringify({
     <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:alt" content={imageAlt} />
+    {socialImageUrl && (
+      <>
+        <meta property="og:image" content={socialImageUrl} />
+        <meta property="og:image:alt" content={imageAlt} />
+      </>
+    )}
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={socialImageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={documentTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImageUrl} />
-    <meta name="twitter:image:alt" content={imageAlt} />
+    {socialImageUrl && (
+      <>
+        <meta name="twitter:image" content={socialImageUrl} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+      </>
+    )}
 
     {import.meta.env.PROD && (
       <meta name="google-adsense-account" content={site.adsenseClient} />
@@ -110,13 +118,6 @@ const jsonLd = JSON.stringify({
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="prototype-bar">
-      <div class="container prototype-bar__inner">
-        <span class="prototype-bar__dot" aria-hidden="true"></span>
-        <span>Prototype build — restaurant details are not verified.</span>
-        <a href="/about/#data-status">How our data works</a>
-      </div>
-    </div>
     <Header />
     <main
       id="main"

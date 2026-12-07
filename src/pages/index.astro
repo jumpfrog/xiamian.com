@@ -6,7 +6,7 @@ import ProvinceCard from '../components/ProvinceCard.astro';
 import RestaurantCard from '../components/RestaurantCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import ImageCredit from '../components/ImageCredit.astro';
-import { provinces } from '../data/provinces';
+import { getProvince, provinces } from '../data/provinces';
 import { cities } from '../data/cities';
 import { dishes, getDish } from '../data/dishes';
 import { getRestaurant } from '../data/restaurants';
@@ -22,6 +22,19 @@ const featuredSlugs = [
   'wonton-noodles'
 ];
 const featuredDishes = featuredSlugs.map(getDish).filter((dish) => dish !== undefined);
+const featuredProvinceSlugs = [
+  'sichuan',
+  'guangdong',
+  'shaanxi',
+  'hunan',
+  'yunnan',
+  'jiangsu',
+  'beijing',
+  'xinjiang'
+];
+const featuredProvinces = featuredProvinceSlugs
+  .map(getProvince)
+  .filter((province) => province !== undefined);
 const recipes = dishes.filter((dish) => dish.recipe).slice(0, 3);
 const restaurantSlugs = ['chen-mapotofu', 'fan-ji-la-zhi-rou', 'tao-tao-ju'];
 const featuredRestaurants = restaurantSlugs
@@ -125,7 +138,7 @@ const schema = itemListSchema(
         linkLabel="All province guides"
       />
       <div class="grid grid--3">
-        {provinces.map((province, index) => (
+        {featuredProvinces.map((province, index) => (
           <ProvinceCard province={province} eager={index === 0} />
         ))}
       </div>
@@ -139,7 +152,7 @@ const schema = itemListSchema(
         title="Six good ways in."
         description="Order it, cook it, or use it as the first clue to a region’s cooking. Every dish page connects the meaning, the recipe and the table."
         href="/dishes/"
-        linkLabel="Browse 13 dishes"
+        linkLabel={`Browse ${dishes.length} dishes`}
       />
       <div class="grid grid--3">
         {featuredDishes.map((dish) => <DishCard dish={dish} />)}
@@ -207,7 +220,7 @@ const schema = itemListSchema(
       <SectionHeading
         eyebrow="Where to eat"
         title="Restaurant notes, clearly marked."
-        description="These are prototype listings, not verified recommendations. The structure shows how city guides will connect a place, its neighborhood and the dishes worth ordering."
+        description="Restaurant notes are being verified one by one. Each entry states what it is known for and what still needs checking before you visit."
         href="/restaurants/"
         linkLabel="All restaurant notes"
       />
@@ -215,7 +228,7 @@ const schema = itemListSchema(
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
           <path d="M12 8v5m0 3.5v.5M10.2 3.9 2.5 17.2A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.8L13.8 3.9a2 2 0 0 0-3.6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
         </svg>
-        <p>Seed data: names and likely must-order dishes are present, but addresses, hours and current quality have not been checked.</p>
+        <p>Names and likely must-order dishes are listed, but addresses, hours and current quality still need on-the-ground confirmation.</p>
       </div>
       <div class="grid grid--3">
         {featuredRestaurants.map((restaurant) => <RestaurantCard restaurant={restaurant} />)}

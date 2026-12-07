@@ -8,11 +8,12 @@ import RestaurantCard from '../../../components/RestaurantCard.astro';
 import FaqList from '../../../components/FaqList.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import ImageCredit from '../../../components/ImageCredit.astro';
+import RegionPlate from '../../../components/RegionPlate.astro';
 import { cities } from '../../../data/cities';
 import { getProvince } from '../../../data/provinces';
 import { getDish } from '../../../data/dishes';
 import { restaurantsForCity } from '../../../data/restaurants';
-import { formatDate } from '../../../lib/format';
+import { formatDate, metaDescription } from '../../../lib/format';
 import {
   breadcrumbSchema,
   faqSchema,
@@ -41,6 +42,7 @@ if (!province) {
 }
 
 const topDishes = city.topDishSlugs.map(getDish).filter((dish) => dish !== undefined);
+const mustEatCount = topDishes.length + city.mustEat.length;
 const restaurants = restaurantsForCity(city.slug);
 const recipes = topDishes.filter((dish) => dish.recipe);
 const neighborhoods = [...new Set(restaurants.map((restaurant) => restaurant.neighborhood))];
@@ -76,13 +78,13 @@ const schema = [
 ---
 
 <BaseLayout
-  title={`What to Eat in ${city.name}: ${topDishes.length} Dishes & Restaurant Notes`}
-  description={city.intro[0].slice(0, 158)}
-  image={city.heroImage}
+  title={`What to Eat in ${city.name}: ${mustEatCount} Dishes & Food Areas`}
+  description={metaDescription(city.intro[0])}
+  image={city.heroImage || undefined}
   imageAlt={city.heroAlt}
   type="article"
   pagefindType="City"
-  preloadImage={city.heroImage}
+  preloadImage={city.heroImage || undefined}
   schema={schema}
 >
   <section class="container page-hero">
@@ -99,10 +101,10 @@ const schema = [
         <h1>What to Eat in {city.name} <span class="chinese">{city.nameZh}</span></h1>
         <p class="page-hero__lede">{city.tagline}</p>
         <div class="page-hero__meta">
-          <span class="tag">{topDishes.length} top dishes</span>
-          <span class="tag">{restaurants.length} restaurant notes</span>
-          <span class="tag">{recipes.length} home recipes</span>
-          <span class="tag">Seed edition</span>
+          <span class="tag">{mustEatCount} top dishes</span>
+          {restaurants.length > 0 && <span class="tag">{restaurants.length} restaurant notes</span>}
+          {recipes.length > 0 && <span class="tag">{recipes.length} home recipes</span>}
+          <span class="tag">Editorial edition</span>
         </div>
         <div class="hero-aside">
           <span class="hero-aside__item">
@@ -116,19 +118,25 @@ const schema = [
       </div>
       <div>
         <div class="page-hero__media">
-          <img
-            src={imageUrl(city.heroImage)}
-            alt={city.heroAlt}
-            width={heroSize.width}
-            height={heroSize.height}
-            srcset={imageSrcSet(city.heroImage)}
-            sizes="(max-width: 760px) calc(100vw - 28px), 40vw"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <span class="page-hero__caption">Representative image · {city.name}</span>
+          {city.heroImage ? (
+            <>
+              <img
+                src={imageUrl(city.heroImage)}
+                alt={city.heroAlt}
+                width={heroSize.width}
+                height={heroSize.height}
+                srcset={imageSrcSet(city.heroImage)}
+                sizes="(max-width: 760px) calc(100vw - 28px), 40vw"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="page-hero__caption">Representative image · {city.name}</span>
+            </>
+          ) : (
+            <RegionPlate name={city.name} nameZh={city.nameZh} eyebrow="City food guide" size="hero" />
+          )}
         </div>
-        <ImageCredit file={city.heroCreditFile} />
+        {city.heroCreditFile && <ImageCredit file={city.heroCreditFile} />}
       </div>
     </div>
 
@@ -149,13 +157,13 @@ const schema = [
           <p class="eyebrow">First, orient yourself</p>
           <h2>A city best understood through its meals.</h2>
           {city.intro.map((paragraph) => (
-            <p class="copy copy--large">{paragraph}</p>
+            <p class="copy copy--large" data-audit>{paragraph}</p>
           ))}
         </div>
         <aside class="summary-card summary-card--accent">
           <p class="eyebrow">A simple plan</p>
-          <h3>Eat with the clock.</h3>
-          <p>Order one specialist snack, one sit-down dish and one thing you have never seen before. Keep the rest of the day flexible.</p>
+          <h3 data-audit>{city.plan.title}</h3>
+          <p data-audit>{city.plan.body}</p>
           <a class="text-link" href="#top-dishes">Start with the dishes <span aria-hidden="true">→</span></a>
         </aside>
       </div>
@@ -167,23 +175,33 @@ const schema = [
       <SectionHeading
         eyebrow="Top dishes"
         title={`What to eat first in ${city.name}.`}
-        description="A short, opinionated starting list. Each dish page explains flavor, ordering context and whether it can be recreated at home."
+        description="A short, opinionated starting list. Where a full dish guide exists it is linked; otherwise the note explains what to order and why it matters."
         href="/dishes/"
         linkLabel="All dishes"
       />
       <div class="grid grid--3">
         {topDishes.map((dish) => <DishCard dish={dish} />)}
+        {city.mustEat.map((dish) => (
+          <article class="dish-card dish-card--text">
+            <div class="dish-card__body">
+              <p class="eyebrow">Must eat</p>
+              <h3 data-audit>{dish.name} <span class="chinese">{dish.nameZh}</span></h3>
+              <p class="copy" data-audit>{dish.note}</p>
+            </div>
+          </article>
+        ))}
       </div>
       <AdSlot />
     </div>
   </section>
 
-  <section class="section" id="where-to-eat">
+  {restaurants.length > 0 && (
+    <section class="section" id="where-to-eat">
     <div class="container">
       <SectionHeading
         eyebrow="Where to eat"
         title="Restaurant notes for the next step."
-        description="This prototype shows the comparison structure. Every listing is seed data and clearly marked “Needs review” until an editor verifies the address, hours and current offering."
+        description="Only listings an editor has checked are shown here. Each note states what the place is known for and what still needs confirming before you visit."
         href="/restaurants/"
         linkLabel="All restaurant notes"
       />
@@ -246,13 +264,14 @@ const schema = [
 
       <div class="filter-empty" data-restaurant-empty hidden>
         <h3>No restaurant note matches those filters.</h3>
-        <p>Try another dish or clear the filters to see the full seed list.</p>
+        <p>Try another dish or clear the filters to see the full list.</p>
         <button class="btn btn--secondary btn--small" type="button" data-restaurant-reset>
           Clear filters
         </button>
       </div>
     </div>
-  </section>
+    </section>
+  )}
 
   <section class="section section--tight">
     <div class="container">
@@ -295,8 +314,8 @@ const schema = [
         {city.neighborhoods.map((neighborhood) => (
           <article class="neighborhood-card">
             <span>Neighborhood</span>
-            <h3>{neighborhood.name}</h3>
-            <p>{neighborhood.description}</p>
+            <h3 data-audit>{neighborhood.name}</h3>
+            <p data-audit>{neighborhood.description}</p>
           </article>
         ))}
       </div>
@@ -309,7 +328,7 @@ const schema = [
         <SectionHeading
           eyebrow="Cook it at home"
           title={`Recipes from ${city.name}.`}
-          description="Prototype recipes include both metric and imperial amounts, ingredient substitutions and a clear testing status."
+          description="Recipes include both metric and imperial amounts, ingredient substitutions and a clear testing status."
         />
         <div class="recipe-teaser-grid">
           {recipes.map((dish) => (
@@ -338,12 +357,12 @@ const schema = [
           <p class="eyebrow">Practical notes</p>
           <h2>Before you sit down.</h2>
           <ul class="practical-list">
-            {city.practicalTips.map((tip) => <li>{tip}</li>)}
+            {city.practicalTips.map((tip) => <li data-audit>{tip}</li>)}
           </ul>
         </div>
         <aside class="summary-card">
           <h3>Keep this guide honest.</h3>
-          <p>Restaurant hours and prices change. If this page sends you somewhere closed or different, report the page and what you found.</p>
+          <p>Menus, hours and prices change. If this page sends you somewhere closed or different, report the page and what you found.</p>
           <a class="btn btn--secondary btn--small" href="/corrections/">Report an issue</a>
         </aside>
       </div>
@@ -356,12 +375,12 @@ const schema = [
         <div>
           <p class="eyebrow">Good questions</p>
           <h2>{city.name} food FAQ</h2>
-          <FaqList items={city.faq} openFirst />
+          <FaqList items={city.faq} openFirst audit />
         </div>
         <aside class="summary-card summary-card--dark">
           <p class="eyebrow eyebrow--light">Good to know</p>
           <h3>Prices and opening hours are not guarantees.</h3>
-          <p>Confirm directly before a special trip. All restaurant entries in this prototype are unpublished seed data, not live recommendations.</p>
+          <p>Confirm directly before a special trip. All restaurant entries are editorial research notes, not live recommendations.</p>
           <a class="text-link text-link--light" href="/disclaimer/">Read the disclaimer <span aria-hidden="true">→</span></a>
         </aside>
       </div>

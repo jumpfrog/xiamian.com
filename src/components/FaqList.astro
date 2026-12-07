@@ -4,9 +4,10 @@ import type { FaqItem } from '../data/types';
 interface Props {
   items: FaqItem[];
   openFirst?: boolean;
+  audit?: boolean;
 }
 
-const { items, openFirst = false } = Astro.props;
+const { items, openFirst = false, audit = false } = Astro.props;
 ---
 
 <div class="faq-list">
@@ -17,7 +18,7 @@ const { items, openFirst = false } = Astro.props;
         <span class="faq-list__icon" aria-hidden="true"></span>
       </summary>
       <div class="faq-list__answer">
-        <p>{item.a}</p>
+        <p data-audit={audit ? '' : undefined}>{item.a}</p>
       </div>
     </details>
   ))}

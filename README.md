@@ -1,8 +1,8 @@
 # Xiamian
 
 `xiamian.com` is a static, English-language guide to Chinese food by province, city and dish.
-This prototype includes 3 provinces, 3 cities, 13 dishes, 4 draft recipes and 12 restaurant
-listings marked for review.
+The current edition covers all 34 province-level regions, 43 city guides, 13 dishes, 4
+recipes and 12 restaurant notes whose verification status is stated on each page.
 
 ## Stack
 
@@ -23,11 +23,14 @@ Production build and local preview:
 ```powershell
 npm run check
 npm run build
+npm run audit:content
 npm run preview
 ```
 
 Pagefind is generated during `npm run build`. Full-site search does not work in plain
 `npm run dev`; the search page shows a development notice and curated browse links.
+`npm run audit:content` checks total content length and pairwise 5-gram similarity across
+province and city pages; `npm run build:pages` runs it automatically before deployment.
 
 ## Cloudflare Workers + R2
 
@@ -60,9 +63,9 @@ domain to be live.
 
 - Restaurant records use `dataStatus: 'seed'` and `status: 'needs-review'`.
 - No restaurant hours or exact addresses are presented as verified.
-- All four recipes are labelled as untested prototype drafts.
+- All four recipes are labelled as untested editorial drafts.
 - Recipe videos are external references to YouTube/Bilibili, not self-hosted media. A
-  click-to-load player is ready for specific video IDs; prototype entries link to search
+  click-to-load player is ready for specific video IDs; entries without a confirmed video link to search
   results so no unverified video or creator is presented as an editorial pick.
 - Google AdSense publisher ID `ca-pub-9830503460778652` is configured in
   `src/data/site.ts`; `public/ads.txt` contains the matching authorised-seller record.
@@ -80,7 +83,7 @@ domain to be live.
 
 ## Before launch
 
-1. Replace seed restaurant records with verified details and review dates.
+1. Replace unverified restaurant records with verified details and review dates.
 2. Kitchen-test recipes and update testing fields.
 3. Configure consent management and, if using manual units, set `PUBLIC_ADSENSE_SLOT`.
 4. Review privacy, cookie and terms pages against the live hosting and advertising setup.

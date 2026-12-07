@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: string;
+  nameZh: string;
+  eyebrow?: string;
+  size?: 'hero' | 'card';
+}
+
+const { name, nameZh, eyebrow = 'Regional field guide', size = 'hero' } = Astro.props;
+
+let hash = 0;
+for (const character of name) {
+  hash = (hash * 31 + character.charCodeAt(0)) % 360;
+}
+---
+
+<div
+  class:list={['region-plate', `region-plate--${size}`]}
+  style={`--plate-hue:${hash}`}
+  role="img"
+  aria-label={`${name} regional food guide illustration`}
+>
+  <span class="region-plate__eyebrow">{eyebrow}</span>
+  <span class="region-plate__zh" lang="zh-Hans">{nameZh}</span>
+  <span class="region-plate__name">{name}</span>
+  <span class="region-plate__rule" aria-hidden="true"></span>
+</div>

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ProvinceCard from '../../components/ProvinceCard.astro';
 import { provinces } from '../../data/provinces';
+import { cities } from '../../data/cities';
 import { itemListSchema } from '../../lib/schema';
 
 const regions = [...new Set(provinces.map((province) => province.region))].sort();
@@ -35,7 +36,7 @@ const schema = itemListSchema(
         <div class="page-hero__meta">
           <span class="tag">{provinces.length} published guides</span>
           <span class="tag">English + Chinese names</span>
-          <span class="tag">Seed edition</span>
+          <span class="tag">{cities.length} city guides</span>
         </div>
       </div>
     </div>

@@ -8,7 +8,7 @@ export const site = {
   email: 'hello@xiamian.com',
   adsenseClient: 'ca-pub-9830503460778652',
   demoNotice:
-    'Prototype content: dishes and places are seed data for layout testing. Restaurant details are not verified for live use.'
+    'Editorial guides are researched from public sources and updated as we verify details. Restaurant listings state their verification status.'
 };
 
 export const nav = [

@@ -20,7 +20,7 @@ import { site } from '../../data/site';
         recommendation was made.
       </p>
       <div class="page-hero__meta">
-        <span class="tag">Prototype edition</span>
+        <span class="tag">Editorial edition</span>
         <span class="tag">SEO-first, no paid traffic</span>
         <span class="tag">AdSense-only business model</span>
       </div>
@@ -46,26 +46,24 @@ import { site } from '../../data/site';
           content.
         </p>
 
-        <h2 id="data-status">What “seed” and “verified” mean</h2>
+        <h2 id="data-status">How we label our data</h2>
         <p>
-          This build is a prototype. It uses the same data model and page templates as the planned
-          public site, but the editorial records are deliberately transparent about their status.
+          Every guide states how far its research has gone. We would rather mark a gap than
+          present an unverified address or opening time as fact.
         </p>
         <ul>
           <li>
-            <strong>Seed data</strong> means a page is structurally complete but not yet ready to
-            be treated as verified travel or cooking advice. Restaurant hours, addresses and
-            quality are not confirmed.
+            <strong>Editorially researched</strong> means the regional and dish guidance has been
+            checked against public sources and our own editorial standard, but the page has not
+            been field-verified.
           </li>
           <li>
-            <strong>Verified</strong> will mean an editor has checked the listing or recipe against
-            the standard below and added a real review date. No restaurant currently carries that
-            status.
+            <strong>Field-verified</strong> means an editor has checked the place or recipe
+            against the standard below and added a real review date.
           </li>
           <li>
-            <strong>Needs review</strong> appears on every restaurant listing in this edition. The
-            page remains online so the structure can be tested, but it is not presented as a
-            recommendation.
+            <strong>Needs review</strong> appears on restaurant listings that are historically or
+            culturally notable but whose current address, hours or quality still need confirming.
           </li>
         </ul>
         <div class="callout callout--warning">
@@ -133,8 +131,8 @@ import { site } from '../../data/site';
 
         <h2>Technology and access</h2>
         <p>
-          Xiamian is built as a static site and is designed to deploy to Cloudflare Pages on the
-          free plan. There is no login, database or server-side personalisation. Search is a
+          Xiamian is built as a static site and deployed through Cloudflare Workers static assets
+          on the free plan. There is no login, database or server-side personalisation. Search is a
           build-time index loaded in the browser. The site is designed from 360px upward and aims
           to keep reading, filtering and printing usable on a phone.
         </p>

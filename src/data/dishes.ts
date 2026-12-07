@@ -142,7 +142,7 @@ export const dishes: Dish[] = [
         'Freshly toasted Sichuan pepper makes a noticeable difference. Use it within a few weeks.',
         'If your chili oil is very mild, add a pinch of chili flakes to the pork while frying.'
       ],
-      testedBy: 'Prototype draft — not yet kitchen-tested',
+      testedBy: 'Draft — not yet kitchen-tested',
       testDate: 'Pending',
       videos: [
         {
@@ -328,7 +328,7 @@ export const dishes: Dish[] = [
         'Push the tofu around the pan instead of stirring to keep the cubes intact.',
         'Doubanjiang is salty, so taste before adding extra salt.'
       ],
-      testedBy: 'Prototype draft — not yet kitchen-tested',
+      testedBy: 'Draft — not yet kitchen-tested',
       testDate: 'Pending',
       videos: [
         {
@@ -613,7 +613,7 @@ export const dishes: Dish[] = [
         'Do not overboil the noodles. They should be chewy, not soft.',
         'Pour the hot oil slowly over the chili flakes to avoid burning them.'
       ],
-      testedBy: 'Prototype draft — not yet kitchen-tested',
+      testedBy: 'Draft — not yet kitchen-tested',
       testDate: 'Pending',
       videos: [
         {
@@ -1113,7 +1113,7 @@ export const dishes: Dish[] = [
         'Do not overfill the wrappers; they will burst in the water.',
         'The noodles should be springy. Taste one before draining the whole pot.'
       ],
-      testedBy: 'Prototype draft — not yet kitchen-tested',
+      testedBy: 'Draft — not yet kitchen-tested',
       testDate: 'Pending',
       videos: [
         {
