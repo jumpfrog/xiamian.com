@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProvinceCard from '../../components/ProvinceCard.astro';
+import { provinces } from '../../data/provinces';
+import { itemListSchema } from '../../lib/schema';
+
+const regions = [...new Set(provinces.map((province) => province.region))].sort();
+const tastes = [...new Set(provinces.flatMap((province) => province.cuisineTags))].sort();
+const schema = itemListSchema(
+  'Chinese food by province',
+  provinces.map((province) => ({
+    name: province.name,
+    path: `/provinces/${province.slug}/`
+  }))
+);
+---
+
+<BaseLayout
+  title="Chinese Food by Province — Regional Guides"
+  description="Explore Chinese food by province: signature dishes, food cities and the flavors that define each region, with practical English-language guides."
+  pagefindType="Guide"
+  schema={schema}
+>
+  <section class="container page-hero">
+    <Breadcrumbs items={[{ label: 'Provinces' }]} />
+    <div class="page-hero__grid">
+      <div class="page-hero__copy">
+        <p class="eyebrow">Regional index</p>
+        <h1>Explore Chinese food by province.</h1>
+        <p class="page-hero__lede">
+          China is not one cuisine. Start with a province to understand the ingredients, flavors
+          and cities that shape the food — then follow the trail into dishes and restaurants.
+        </p>
+        <div class="page-hero__meta">
+          <span class="tag">{provinces.length} published guides</span>
+          <span class="tag">English + Chinese names</span>
+          <span class="tag">Seed edition</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="filter-panel">
+        <div class="filter-panel__top">
+          <p id="province-filter-label">Filter the field guide</p>
+          <button class="filter-reset" type="button" data-province-reset>Reset filters</button>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="province-filter-label">
+          <div class="filter-field">
+            <label for="region-filter">Region</label>
+            <select id="region-filter" data-region-filter>
+              <option value="all">All regions</option>
+              {regions.map((region) => <option value={region}>{region}</option>)}
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="taste-filter">Flavor profile</label>
+            <select id="taste-filter" data-taste-filter>
+              <option value="all">Any flavor</option>
+              {tastes.map((taste) => <option value={taste.toLowerCase()}>{taste}</option>)}
+            </select>
+          </div>
+        </div>
+        <p class="filter-summary" data-province-count aria-live="polite">
+          Showing {provinces.length} of {provinces.length} province guides.
+        </p>
+      </div>
+
+      <div class="grid grid--3" data-province-grid>
+        {provinces.map((province, index) => (
+          <div
+            data-province-item
+            data-region={province.region}
+            data-tastes={province.cuisineTags.join('|').toLowerCase()}
+          >
+            <ProvinceCard province={province} eager={index === 0} />
+          </div>
+        ))}
+      </div>
+
+      <div class="filter-empty" data-province-empty hidden>
+        <h3>No province matches those filters yet.</h3>
+        <p>Reset the filters to see every published guide.</p>
+        <button class="btn btn--secondary btn--small" type="button" data-province-reset>Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        <article class="neighborhood-card">
+          <span>Choose by flavor</span>
+          <h3>Follow the seasoning.</h3>
+          <p>Mala, vinegar, fermented beans or clean seafood flavors can narrow a very large country quickly.</p>
+        </article>
+        <article class="neighborhood-card">
+          <span>Choose by city</span>
+          <h3>Plan around breakfast.</h3>
+          <p>Chengdu, Xi’an and Guangzhou each organize the day differently. City guides start with what to eat first.</p>
+        </article>
+        <article class="neighborhood-card">
+          <span>Choose by dish</span>
+          <h3>Work backwards from one bowl.</h3>
+          <p>Search a dish you already know, then use its origin and regional variations as a route into the map.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  const regionFilter = document.querySelector('[data-region-filter]');
+  const tasteFilter = document.querySelector('[data-taste-filter]');
+  const provinceItems = [...document.querySelectorAll('[data-province-item]')];
+  const countLabel = document.querySelector('[data-province-count]');
+  const emptyState = document.querySelector('[data-province-empty]');
+  const resetButtons = document.querySelectorAll('[data-province-reset]');
+
+  function applyProvinceFilters() {
+    if (!regionFilter || !tasteFilter) return;
+    const region = regionFilter.value;
+    const taste = tasteFilter.value;
+    let shown = 0;
+
+    provinceItems.forEach((item) => {
+      const regionMatch = region === 'all' || item.dataset.region === region;
+      const tasteMatch = taste === 'all' || item.dataset.tastes.split('|').includes(taste);
+      const matches = regionMatch && tasteMatch;
+      item.hidden = !matches;
+      if (matches) shown += 1;
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `Showing ${shown} of ${provinceItems.length} province guides.`;
+    }
+    if (emptyState) {
+      emptyState.hidden = shown !== 0;
+    }
+
+    const params = new URLSearchParams();
+    if (region !== 'all') params.set('region', region);
+    if (taste !== 'all') params.set('taste', taste);
+    const nextUrl = params.toString() ? `${location.pathname}?${params}` : location.pathname;
+    history.replaceState(null, '', nextUrl);
+  }
+
+  function resetProvinceFilters() {
+    if (!regionFilter || !tasteFilter) return;
+    regionFilter.value = 'all';
+    tasteFilter.value = 'all';
+    applyProvinceFilters();
+  }
+
+  const initial = new URLSearchParams(location.search);
+  if (regionFilter && initial.has('region')) regionFilter.value = initial.get('region');
+  if (tasteFilter && initial.has('taste')) tasteFilter.value = initial.get('taste');
+  applyProvinceFilters();
+
+  regionFilter?.addEventListener('change', applyProvinceFilters);
+  tasteFilter?.addEventListener('change', applyProvinceFilters);
+  resetButtons.forEach((button) => button.addEventListener('click', resetProvinceFilters));
+</script>

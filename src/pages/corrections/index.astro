@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout
+  title="Corrections & Content Updates"
+  description="Report a restaurant closure, outdated hours, recipe problem, translation issue or factual error on Xiamian and see how corrections are reviewed."
+  pagefindType="Guide"
+>
+  <section class="container page-hero page-hero--compact">
+    <Breadcrumbs items={[{ label: 'Corrections' }]} />
+    <div class="page-hero__copy">
+      <p class="eyebrow">Trust & accuracy</p>
+      <h1>Help us fix what changes.</h1>
+      <p class="page-hero__lede">
+        Restaurant details, translations and recipe quantities can all drift. Send the page URL,
+        what is wrong and the source for the corrected information if you have one.
+      </p>
+      <p class="legal-meta">Response target: within three working days</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-layout">
+      <article>
+        <form class="mailto-form" data-correction-form>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="page-url">Page URL</label>
+              <input
+                id="page-url"
+                name="page"
+                type="url"
+                inputmode="url"
+                placeholder="https://xiamian.com/…"
+                required
+              />
+              <small>Copy the address from the page you are correcting.</small>
+            </div>
+            <div class="field">
+              <label for="issue-type">Issue type</label>
+              <select id="issue-type" name="type">
+                <option>Restaurant details</option>
+                <option>Recipe problem</option>
+                <option>Translation</option>
+                <option>Factual error</option>
+                <option>Broken link</option>
+                <option>Accessibility issue</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="correction-email">Your email <span>(optional)</span></label>
+              <input
+                id="correction-email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+              />
+              <small>Only used to ask a follow-up question.</small>
+            </div>
+            <div class="field field--full">
+              <label for="correction-details">What should we check?</label>
+              <textarea
+                id="correction-details"
+                name="details"
+                required
+                placeholder="Example: The restaurant moved two doors east; the current hours are 11:00–21:00."
+              ></textarea>
+            </div>
+            <div class="field field--full">
+              <label for="correction-source">Source or evidence <span>(optional)</span></label>
+              <input
+                id="correction-source"
+                name="source"
+                type="text"
+                placeholder="Official page, recent menu photo, local news link…"
+              />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Open email draft</button>
+            <span class="form-note">This static prototype opens your email app; it does not submit to a server.</span>
+          </div>
+          <p class="form-status" data-form-status role="status"></p>
+        </form>
+
+        <div class="prose" style="margin-top: 2.5rem;">
+          <h2>What happens next</h2>
+          <ol>
+            <li>An editor reads the report and checks that the page can be identified.</li>
+            <li>The corrected fact is compared with a current menu, official page, direct contact or reliable recent source.</li>
+            <li>If the change is confirmed, the page is updated and the review date is revised.</li>
+            <li>If the report cannot be verified, we may ask for more context or leave the existing note in place.</li>
+          </ol>
+          <p>
+            We aim to respond within three working days, but cannot promise that every suggested
+            change will be made. For privacy requests, use the process on the
+            <a href="/privacy/">privacy page</a>.
+          </p>
+          <p>
+            Prefer email? Write to
+            <a href={`mailto:${site.email}?subject=Xiamian%20correction`}>{site.email}</a>.
+          </p>
+        </div>
+      </article>
+
+      <aside class="legal-aside">
+        <p>Useful context</p>
+        <a href="/about/#data-status">Data status</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  const form = document.querySelector('[data-correction-form]');
+  const pageField = document.querySelector('#page-url');
+  const status = document.querySelector('[data-form-status]');
+  const requestedPage = new URLSearchParams(location.search).get('page');
+
+  if (pageField && requestedPage) {
+    pageField.value = requestedPage.startsWith('http')
+      ? requestedPage
+      : `${location.origin}${requestedPage}`;
+  }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const page = String(data.get('page') ?? '').trim();
+    const type = String(data.get('type') ?? 'Correction');
+    const details = String(data.get('details') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const source = String(data.get('source') ?? '').trim();
+    const body = [
+      `Page: ${page}`,
+      `Issue type: ${type}`,
+      `Details:\n${details}`,
+      source ? `Source / evidence:\n${source}` : '',
+      email ? `Reply email: ${email}` : ''
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+
+    const mailto = `mailto:hello@xiamian.com?subject=${encodeURIComponent(
+      `Xiamian correction: ${type}`
+    )}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+
+    if (status) {
+      status.textContent =
+        'Your email draft should now be open. If nothing happened, email hello@xiamian.com directly.';
+      status.classList.add('is-visible');
+    }
+  });
+</script>

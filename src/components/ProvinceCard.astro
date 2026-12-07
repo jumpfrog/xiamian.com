@@ -1,0 +1,44 @@
+---
+import type { Province } from '../data/types';
+import { getDish } from '../data/dishes';
+import { imageDimensions, imageSrcSet } from '../lib/images';
+
+interface Props {
+  province: Province;
+  eager?: boolean;
+}
+
+const { province, eager = false } = Astro.props;
+const size = imageDimensions(province.heroImage);
+const signatureDishes = province.signatureDishSlugs
+  .slice(0, 3)
+  .map(getDish)
+  .filter((dish) => dish !== undefined);
+---
+
+<a class="province-card" href={`/provinces/${province.slug}/`} data-region={province.region}>
+  <div class="province-card__media">
+    <img
+      src={province.heroImage}
+      alt={province.heroAlt}
+      width={size.width}
+      height={size.height}
+      srcset={imageSrcSet(province.heroImage)}
+      sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 960px) 50vw, 33vw"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="province-card__index">{province.region}</span>
+  </div>
+  <div class="province-card__body">
+    <div class="province-card__title">
+      <h3>{province.name}</h3>
+      <span>{province.nameZh}</span>
+    </div>
+    <p>{province.tagline}</p>
+    <div class="province-card__dishes">
+      {signatureDishes.map((dish) => <span>{dish.name}</span>)}
+    </div>
+    <span class="text-link">Explore {province.name} <span aria-hidden="true">→</span></span>
+  </div>
+</a>

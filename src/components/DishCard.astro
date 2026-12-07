@@ -1,0 +1,51 @@
+---
+import type { Dish } from '../data/types';
+import { imageDimensions, imageSrcSet } from '../lib/images';
+
+interface Props {
+  dish: Dish;
+  eager?: boolean;
+  showDescription?: boolean;
+}
+
+const { dish, eager = false, showDescription = true } = Astro.props;
+const size = imageDimensions(dish.heroImage);
+const spiceLabel = dish.spiceLevel === 0 ? 'Mild' : `Spice ${dish.spiceLevel} of 5`;
+---
+
+<a class="dish-card" href={`/dishes/${dish.slug}/`}>
+  <div class="dish-card__media">
+    <img
+      src={dish.heroImage}
+      alt={dish.heroAlt}
+      width={size.width}
+      height={size.height}
+      srcset={imageSrcSet(dish.heroImage)}
+      sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 960px) 50vw, 33vw"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+    />
+    <div class="dish-card__badges">
+      <span>{dish.type}</span>
+      {dish.recipe && <span class="badge badge--recipe">Recipe</span>}
+    </div>
+  </div>
+  <div class="dish-card__body">
+    <p class="dish-card__region">{dish.pinyin}</p>
+    <h3>{dish.name}</h3>
+    <p class="dish-card__chinese">{dish.nameZh}</p>
+    {showDescription && <p class="dish-card__description">{dish.intro[0]}</p>}
+    <div class="dish-card__footer">
+      <span>{dish.flavor.slice(0, 2).join(' · ')}</span>
+      <span class="spice-meter" aria-label={spiceLabel}>
+        <span class:list={['spice-meter__dots', { 'spice-meter__dots--mild': dish.spiceLevel === 0 }]} aria-hidden="true">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <span class:list={{ filled: index < dish.spiceLevel }}></span>
+          ))}
+        </span>
+        <span>{dish.spiceLevel === 0 ? 'Mild' : `${dish.spiceLevel}/5`}</span>
+      </span>
+    </div>
+  </div>
+</a>

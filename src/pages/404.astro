@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="That page is not in the Xiamian field guide. Search for a dish, city or province instead."
+  noindex
+>
+  <section class="container error-page">
+    <div>
+      <p class="error-page__code">404</p>
+      <h1>This bowl is empty.</h1>
+      <p class="lede">
+        The page may have moved, or the link may be incomplete. Search the guide or start again
+        from a region.
+      </p>
+      <div class="error-page__actions">
+        <a class="btn btn--primary" href="/search/">Search the guide</a>
+        <a class="btn btn--secondary" href="/provinces/">Browse provinces</a>
+        <a class="btn btn--secondary" href="/dishes/">Browse dishes</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

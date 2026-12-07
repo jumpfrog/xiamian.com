@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import DishCard from '../components/DishCard.astro';
+import ProvinceCard from '../components/ProvinceCard.astro';
+import RestaurantCard from '../components/RestaurantCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ImageCredit from '../components/ImageCredit.astro';
+import { provinces } from '../data/provinces';
+import { cities } from '../data/cities';
+import { dishes, getDish } from '../data/dishes';
+import { getRestaurant } from '../data/restaurants';
+import { itemListSchema } from '../lib/schema';
+import { imageSrcSet } from '../lib/images';
+
+const featuredSlugs = [
+  'dan-dan-noodles',
+  'mapo-tofu',
+  'biang-biang-noodles',
+  'roujiamo',
+  'har-gow',
+  'wonton-noodles'
+];
+const featuredDishes = featuredSlugs.map(getDish).filter((dish) => dish !== undefined);
+const recipes = dishes.filter((dish) => dish.recipe).slice(0, 3);
+const restaurantSlugs = ['chen-mapotofu', 'fan-ji-la-zhi-rou', 'tao-tao-ju'];
+const featuredRestaurants = restaurantSlugs
+  .map(getRestaurant)
+  .filter((restaurant) => restaurant !== undefined);
+
+const schema = itemListSchema(
+  'Chinese food regions in Xiamian',
+  provinces.map((province) => ({
+    name: `${province.name} food guide`,
+    path: `/provinces/${province.slug}/`
+  }))
+);
+---
+
+<BaseLayout
+  title="Xiamian — Chinese Food by Province, City & Dish"
+  description="A mobile-first English guide to Chinese food by province and city: what to eat, how to cook it, and where to try it, with honest source notes."
+  image="/images/dan-dan.jpg"
+  imageAlt="A bowl of dan dan noodles with chili oil and sesame"
+  pagefindType="Guide"
+  preloadImage="/images/dan-dan.jpg"
+  preloadImageSizes="(max-width: 760px) calc(100vw - 28px), 46vw"
+  schema={schema}
+>
+  <section class="container home-hero">
+    <div class="home-hero__copy">
+      <p class="hero-kicker">A regional field guide to Chinese food</p>
+      <h1>Chinese food, <em>one region</em> at a time.</h1>
+      <p class="lede">
+        Start with a province. Follow your appetite to a city. Learn the dish, cook it at home,
+        or find a table worth planning around.
+      </p>
+      <div class="home-hero__actions">
+        <a class="btn btn--primary" href="/provinces/">Explore the regions</a>
+        <a class="btn btn--secondary" href="/dishes/">Browse every dish</a>
+      </div>
+      <div class="home-hero__microcopy">
+        <span>English-first guides</span>
+        <span>Chinese names included</span>
+        <span>Independent editorial</span>
+      </div>
+    </div>
+
+    <div class="home-hero__media">
+      <div class="hero-photo">
+        <img
+          src="/images/dan-dan.jpg"
+          alt="A bowl of dan dan noodles with chili oil and sesame"
+          width="1920"
+          height="864"
+          srcset={imageSrcSet('/images/dan-dan.jpg')}
+          sizes="(max-width: 760px) calc(100vw - 28px), 46vw"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero-photo__caption">
+          <div>
+            <span>Chengdu · Sichuan</span>
+            <strong>Dan Dan Noodles</strong>
+          </div>
+          <a class="badge" href="/dishes/dan-dan-noodles/">担担面</a>
+        </div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">
+        <strong>{dishes.length}</strong>
+        <span>dishes in the field guide</span>
+      </div>
+      <ImageCredit file="dan-dan.jpg" compact />
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stat-strip" aria-label="Guide coverage">
+      <div class="stat-strip__item">
+        <strong>{provinces.length}</strong>
+        <span>Provinces</span>
+      </div>
+      <div class="stat-strip__item">
+        <strong>{cities.length}</strong>
+        <span>Cities</span>
+      </div>
+      <div class="stat-strip__item">
+        <strong>{dishes.length}</strong>
+        <span>Dishes</span>
+      </div>
+      <div class="stat-strip__item">
+        <strong>{dishes.filter((dish) => dish.recipe).length}</strong>
+        <span>Home recipes</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Start with a place"
+        title="Food changes when the map does."
+        description="Mala in Chengdu. Wheat and black vinegar in Xi’an. Dim sum and clear broth in Guangzhou. These guides follow the local logic, not a greatest-hits list."
+        href="/provinces/"
+        linkLabel="All province guides"
+      />
+      <div class="grid grid--3">
+        {provinces.map((province, index) => (
+          <ProvinceCard province={province} eager={index === 0} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Start with a dish"
+        title="Six good ways in."
+        description="Order it, cook it, or use it as the first clue to a region’s cooking. Every dish page connects the meaning, the recipe and the table."
+        href="/dishes/"
+        linkLabel="Browse 13 dishes"
+      />
+      <div class="grid grid--3">
+        {featuredDishes.map((dish) => <DishCard dish={dish} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep">
+    <div class="container">
+      <SectionHeading
+        eyebrow="How Xiamian works"
+        title="A guide built for two kinds of appetite."
+        description="You might be planning a trip, or trying to get dinner on the table. The same regional structure supports both."
+      />
+      <div class="method-grid">
+        <article class="method-card">
+          <span class="method-card__number">01</span>
+          <h3>Choose a region</h3>
+          <p>Province guides explain the flavors, ingredients and cities that make the local food distinctive.</p>
+        </article>
+        <article class="method-card">
+          <span class="method-card__number">02</span>
+          <h3>Learn a dish</h3>
+          <p>Each dish page gives you the story, the Chinese name, the flavor profile and practical ordering notes.</p>
+        </article>
+        <article class="method-card">
+          <span class="method-card__number">03</span>
+          <h3>Cook or go</h3>
+          <p>Use a home recipe when the dish travels well, or follow restaurant notes when the kitchen knows best.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Cook this week"
+        title="Recipes with a regional point of view."
+        description="Ingredient names in English and Chinese, metric and imperial amounts, and substitutions for kitchens outside China."
+        href="/dishes/#recipes"
+        linkLabel="See recipe-ready dishes"
+      />
+      <div class="recipe-teaser-grid">
+        {recipes.map((dish) => (
+          <a class="recipe-teaser" href={`/dishes/${dish.slug}/#recipe`}>
+            <div class="recipe-teaser__top">
+              <p>{dish.type} · {dish.pinyin}</p>
+              <h3>{dish.name}</h3>
+              <span class="recipe-teaser__zh">{dish.nameZh}</span>
+            </div>
+            <div class="recipe-teaser__meta">
+              <span>Serves {dish.recipe?.servings}</span>
+              <span>{dish.recipe?.prepTime} prep</span>
+              <span>{dish.recipe?.difficulty}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Where to eat"
+        title="Restaurant notes, clearly marked."
+        description="These are prototype listings, not verified recommendations. The structure shows how city guides will connect a place, its neighborhood and the dishes worth ordering."
+        href="/restaurants/"
+        linkLabel="All restaurant notes"
+      />
+      <div class="prototype-note" style="margin-bottom: 1.3rem;">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 8v5m0 3.5v.5M10.2 3.9 2.5 17.2A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.8L13.8 3.9a2 2 0 0 0-3.6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <p>Seed data: names and likely must-order dishes are present, but addresses, hours and current quality have not been checked.</p>
+      </div>
+      <div class="grid grid--3">
+        {featuredRestaurants.map((restaurant) => <RestaurantCard restaurant={restaurant} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <AdSlot />
+      <div class="map-panel">
+        <div>
+          <p class="eyebrow">Find your starting point</p>
+          <h2>What are you hungry for?</h2>
+          <p>Search by dish, city or restaurant name in English, pinyin or Chinese. Results are generated from the static guide.</p>
+        </div>
+        <div class="map-panel__actions">
+          <a class="btn btn--primary" href="/search/">Search the guide</a>
+          <a class="btn btn--secondary" href="/provinces/">Browse by region</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

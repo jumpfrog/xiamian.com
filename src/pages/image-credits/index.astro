@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { imageCredits } from '../../data/image-credits';
+import { optimizedImage } from '../../lib/images';
+
+const credits = Object.entries(imageCredits).sort(([a], [b]) => a.localeCompare(b));
+---
+
+<BaseLayout
+  title="Image Credits & Licences"
+  description="Attribution and licence details for photographs used on Xiamian, including Wikimedia Commons sources and Creative Commons terms."
+  noindex
+>
+  <section class="container page-hero page-hero--compact">
+    <Breadcrumbs items={[{ label: 'Image credits' }]} />
+    <div class="page-hero__copy">
+      <p class="eyebrow">Attribution</p>
+      <h1>Image credits & licences.</h1>
+      <p class="page-hero__lede">
+        Xiamian uses food and place photographs from Wikimedia Commons and public-domain sources.
+        Images may have been cropped or resized for layout; the original licence governs reuse.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="credit-list">
+        {credits.map(([file, credit]) => (
+          <li>
+            <img
+              src={optimizedImage(`/images/${file}`, 480)}
+              alt=""
+              width="320"
+              height="200"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <h2>{credit.title}</h2>
+              <p>By {credit.artist} · {credit.license}</p>
+              <p>Used for the prototype image set. Cropped and resized for responsive page layouts.</p>
+              <a href={credit.source} target="_blank" rel="noopener noreferrer">
+                View source and full licence on Wikimedia Commons →
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="prose" style="margin-top: 2.5rem;">
+        <h2>Licence notes</h2>
+        <p>
+          Creative Commons Attribution (CC BY) and Attribution-ShareAlike (CC BY-SA) images require
+          attribution to the creator and an indication of the licence. ShareAlike requirements may
+          apply to adaptations. This page provides the source link so the full licence terms can be
+          reviewed. Public-domain and CC0 images are credited for transparency even where
+          attribution is not legally required.
+        </p>
+        <p>
+          If you believe an image is misattributed or should not be used, contact
+          <a href="/contact/">Xiamian</a> with the image URL and supporting details.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

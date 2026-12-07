@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DishCard from '../../components/DishCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { dishes } from '../../data/dishes';
+import { itemListSchema } from '../../lib/schema';
+
+const types = [...new Set(dishes.map((dish) => dish.type))].sort();
+const recipeDishes = dishes.filter((dish) => dish.recipe);
+const restaurantOnlyCount = dishes.length - recipeDishes.length;
+const schema = itemListSchema(
+  'Chinese dishes in Xiamian',
+  dishes.map((dish) => ({
+    name: `${dish.name} (${dish.nameZh})`,
+    path: `/dishes/${dish.slug}/`
+  }))
+);
+---
+
+<BaseLayout
+  title="Chinese Dishes — Recipes, Flavors & Where to Eat"
+  description="Browse Chinese dishes by type, flavor and origin. Find English guides, Chinese names, home recipes and restaurant notes for each dish."
+  image="/images/har-gow.jpg"
+  imageAlt="Shrimp dumplings in a bamboo steamer"
+  pagefindType="Guide"
+  schema={schema}
+>
+  <section class="container page-hero">
+    <Breadcrumbs items={[{ label: 'Dishes' }]} />
+    <div class="page-hero__grid">
+      <div class="page-hero__copy">
+        <p class="eyebrow">Dish index</p>
+        <h1>Every dish is a way into the map.</h1>
+        <p class="page-hero__lede">
+          Learn what a dish is, how it should taste, where it comes from, and whether to cook it
+          at home or find the right specialist. English-first, with Chinese names and pinyin.
+        </p>
+        <div class="page-hero__meta">
+          <span class="tag">{dishes.length} dishes</span>
+          <span class="tag">{recipeDishes.length} home recipes</span>
+          <span class="tag">{restaurantOnlyCount} restaurant-only</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="filter-panel">
+        <div class="filter-panel__top">
+          <p id="dish-filter-label">Find a dish</p>
+          <button class="filter-reset" type="button" data-dish-reset>Reset filters</button>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="dish-filter-label">
+          <div class="filter-field">
+            <label for="dish-text-filter">Name or ingredient</label>
+            <input
+              id="dish-text-filter"
+              type="search"
+              placeholder="Try “noodles” or “虾饺”"
+              autocomplete="off"
+              data-dish-text
+            />
+          </div>
+          <div class="filter-field">
+            <label for="dish-type-filter">Dish type</label>
+            <select id="dish-type-filter" data-dish-type>
+              <option value="all">All types</option>
+              {types.map((type) => <option value={type}>{type}</option>)}
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="dish-recipe-filter">Recipe status</label>
+            <select id="dish-recipe-filter" data-dish-recipe>
+              <option value="all">All dishes</option>
+              <option value="yes">Recipe available</option>
+              <option value="no">Restaurant-only dish</option>
+            </select>
+          </div>
+        </div>
+        <p class="filter-summary" data-dish-count aria-live="polite">
+          Showing {dishes.length} of {dishes.length} dishes.
+        </p>
+      </div>
+
+      <div class="grid grid--3" data-dish-grid>
+        {dishes.map((dish, index) => (
+          <div
+            data-dish-item
+            data-dish-type={dish.type}
+            data-has-recipe={dish.recipe ? 'yes' : 'no'}
+            data-search-text={[
+              dish.name,
+              dish.nameZh,
+              dish.pinyin,
+              ...dish.aliases,
+              dish.type,
+              ...dish.flavor,
+              dish.originCity
+            ].join(' ').toLowerCase()}
+          >
+            <DishCard dish={dish} eager={index === 0} />
+          </div>
+        ))}
+      </div>
+
+      <div class="filter-empty" data-dish-empty hidden>
+        <h3>No dish matches that search.</h3>
+        <p>Try an English name, pinyin, Chinese name or a broader dish type.</p>
+        <button class="btn btn--secondary btn--small" type="button" data-dish-reset>
+          Clear filters
+        </button>
+      </div>
+
+      <AdSlot />
+    </div>
+  </section>
+
+  <section class="section section--tint" id="recipes">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Recipes"
+        title="Ready to cook, with honest draft status."
+        description="Every recipe includes metric and imperial amounts, ingredient notes and specific substitutions. All four are still waiting for a kitchen test."
+        href="/about/"
+        linkLabel="How recipes are tested"
+      />
+      <div class="recipe-teaser-grid">
+        {recipeDishes.map((dish) => (
+          <a class="recipe-teaser" href={`/dishes/${dish.slug}/#recipe`}>
+            <div class="recipe-teaser__top">
+              <p>{dish.type} · {dish.pinyin}</p>
+              <h3>{dish.name}</h3>
+              <span class="recipe-teaser__zh">{dish.nameZh}</span>
+            </div>
+            <div class="recipe-teaser__meta">
+              <span>Serves {dish.recipe?.servings}</span>
+              <span>{dish.recipe?.prepTime} prep</span>
+              <span>{dish.recipe?.difficulty}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  const dishText = document.querySelector('[data-dish-text]');
+  const dishType = document.querySelector('[data-dish-type]');
+  const dishRecipe = document.querySelector('[data-dish-recipe]');
+  const dishItems = [...document.querySelectorAll('[data-dish-item]')];
+  const dishCount = document.querySelector('[data-dish-count]');
+  const dishEmpty = document.querySelector('[data-dish-empty]');
+  const dishResetButtons = document.querySelectorAll('[data-dish-reset]');
+
+  function applyDishFilters() {
+    if (!dishText || !dishType || !dishRecipe) return;
+
+    const query = dishText.value.trim().toLowerCase();
+    const type = dishType.value;
+    const recipe = dishRecipe.value;
+    let shown = 0;
+
+    dishItems.forEach((item) => {
+      const textMatch = !query || item.dataset.searchText.includes(query);
+      const typeMatch = type === 'all' || item.dataset.dishType === type;
+      const recipeMatch = recipe === 'all' || item.dataset.hasRecipe === recipe;
+      const matches = textMatch && typeMatch && recipeMatch;
+      item.hidden = !matches;
+      if (matches) shown += 1;
+    });
+
+    if (dishCount) {
+      dishCount.textContent = `Showing ${shown} of ${dishItems.length} dishes.`;
+    }
+    if (dishEmpty) {
+      dishEmpty.hidden = shown !== 0;
+    }
+
+    const params = new URLSearchParams();
+    if (query) params.set('q', query);
+    if (type !== 'all') params.set('type', type);
+    if (recipe !== 'all') params.set('recipe', recipe);
+    const nextUrl = params.toString() ? `${location.pathname}?${params}` : location.pathname;
+    history.replaceState(null, '', nextUrl);
+  }
+
+  function resetDishFilters() {
+    if (!dishText || !dishType || !dishRecipe) return;
+    dishText.value = '';
+    dishType.value = 'all';
+    dishRecipe.value = 'all';
+    applyDishFilters();
+  }
+
+  const initialDishParams = new URLSearchParams(location.search);
+  if (dishText && initialDishParams.has('q')) dishText.value = initialDishParams.get('q');
+  if (dishType && initialDishParams.has('type')) dishType.value = initialDishParams.get('type');
+  if (dishRecipe && initialDishParams.has('recipe')) {
+    dishRecipe.value = initialDishParams.get('recipe');
+  }
+  applyDishFilters();
+
+  dishText?.addEventListener('input', applyDishFilters);
+  dishType?.addEventListener('change', applyDishFilters);
+  dishRecipe?.addEventListener('change', applyDishFilters);
+  dishResetButtons.forEach((button) => button.addEventListener('click', resetDishFilters));
+</script>

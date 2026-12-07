@@ -1,0 +1,275 @@
+---
+import type { Restaurant } from '../../data/types';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RestaurantCard from '../../components/RestaurantCard.astro';
+import ImageCredit from '../../components/ImageCredit.astro';
+import { restaurants } from '../../data/restaurants';
+import { getCity } from '../../data/cities';
+import { getProvince } from '../../data/provinces';
+import { getDish } from '../../data/dishes';
+import { formatDate } from '../../lib/format';
+import {
+  breadcrumbSchema,
+  restaurantSchema,
+  type SchemaNode
+} from '../../lib/schema';
+import { imageDimensions, imageSrcSet, optimizedImage } from '../../lib/images';
+
+interface Props {
+  restaurant: Restaurant;
+}
+
+export function getStaticPaths() {
+  return restaurants.map((restaurant) => ({
+    params: { slug: restaurant.slug },
+    props: { restaurant }
+  }));
+}
+
+const { restaurant } = Astro.props;
+const city = getCity(restaurant.citySlug);
+const province = getProvince(restaurant.provinceSlug);
+if (!city || !province) {
+  throw new Error(`Missing location for ${restaurant.slug}`);
+}
+
+const path = `/restaurants/${restaurant.slug}/`;
+const mustOrder = restaurant.mustOrderSlugs
+  .map(getDish)
+  .filter((dish) => dish !== undefined);
+const nearby = restaurants
+  .filter(
+    (item) => item.citySlug === restaurant.citySlug && item.slug !== restaurant.slug
+  )
+  .slice(0, 2);
+const mapQuery = encodeURIComponent(restaurant.mapQuery);
+const heroSize = imageDimensions(restaurant.image);
+
+const schema: SchemaNode[] = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Restaurants', path: '/restaurants/' },
+    { name: restaurant.name, path }
+  ]),
+  restaurantSchema(restaurant, path)
+];
+---
+
+<BaseLayout
+  title={`${restaurant.name}: What to Order & What to Verify`}
+  description={`${restaurant.name} (${restaurant.nameZh}) in ${city.name}: prototype restaurant note, likely must-order dishes and a clear verification status.`}
+  image={restaurant.image}
+  imageAlt={restaurant.imageAlt}
+  type="article"
+  pagefindType="Restaurant"
+  preloadImage={restaurant.image}
+  schema={schema}
+>
+  <section class="container page-hero">
+    <Breadcrumbs
+      items={[
+        { label: 'Restaurants', href: '/restaurants/' },
+        { label: city.name, href: `/provinces/${province.slug}/${city.slug}/#where-to-eat` },
+        { label: restaurant.name }
+      ]}
+    />
+    <div class="page-hero__grid">
+      <div class="page-hero__copy">
+        <p class="eyebrow">{city.name} · {restaurant.neighborhood} · {restaurant.cuisine}</p>
+        <h1>{restaurant.name} <span class="chinese">{restaurant.nameZh}</span></h1>
+        <p class="page-hero__lede">{restaurant.why}</p>
+        <div class="page-hero__meta">
+          <span class="tag">Price {restaurant.priceRange}</span>
+          <span class="tag">Needs review</span>
+          <span class="tag">Seed listing</span>
+        </div>
+        <div class="hero-aside">
+          <span class="hero-aside__item">
+            Last verified: {formatDate(restaurant.lastVerified)}. Address, hours and service need checking.
+          </span>
+          <span class="hero-aside__item">
+            <a href="/about/#data-status">What “needs review” means</a>
+          </span>
+        </div>
+      </div>
+      <div>
+        <div class="page-hero__media restaurant-hero__media">
+          <img
+            src={restaurant.image}
+            alt={restaurant.imageAlt}
+            width={heroSize.width}
+            height={heroSize.height}
+            srcset={imageSrcSet(restaurant.image)}
+            sizes="(max-width: 760px) calc(100vw - 28px), 40vw"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <span class="page-hero__caption">Representative dish image · not a verified venue photo</span>
+        </div>
+        <ImageCredit file={restaurant.imageCreditFile} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="prototype-note" style="margin-bottom: 2rem;">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 8v5m0 3.5v.5M10.2 3.9 2.5 17.2A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.8L13.8 3.9a2 2 0 0 0-3.6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <p>
+          <strong>Do not rely on this listing for a visit yet.</strong> The venue name and likely
+          order are seed data. We have not confirmed a branch, street address, opening hours,
+          menu, prices or current quality. No advertising is displayed on this page while the
+          listing remains unverified.
+        </p>
+      </div>
+
+      <div class="detail-body">
+        <article class="detail-main">
+          <section class="content-section" id="why">
+            <p class="eyebrow">Why it is in the guide</p>
+            <h2>A useful name to investigate.</h2>
+            <p class="copy copy--large">{restaurant.why}</p>
+            <p class="copy">
+              The finished version of this page will add a verified address, current hours,
+              English-menu support, booking notes and an editor’s first-hand account. Until then,
+              use this as a research prompt rather than a recommendation.
+            </p>
+          </section>
+
+          <section class="content-section" id="what-to-order">
+            <p class="eyebrow">What to order</p>
+            <h2>The dishes that explain the place.</h2>
+            <p class="copy">
+              These links lead to the dish guides, where you can compare flavor, background and
+              alternatives before choosing a restaurant.
+            </p>
+            <div class="must-order-grid">
+              {mustOrder.map((dish) => (
+                <a class="must-order-card" href={`/dishes/${dish.slug}/`}>
+                  <img
+                    src={optimizedImage(dish.heroImage, 480)}
+                    alt=""
+                    width="140"
+                    height="120"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>
+                    <strong>{dish.name}</strong>
+                    <span>{dish.nameZh} · {dish.type}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <section class="content-section" id="practical-info">
+            <p class="eyebrow">Practical information</p>
+            <h2>What still needs checking.</h2>
+            <dl class="restaurant-facts">
+              <div>
+                <dt>Location</dt>
+                <dd>{restaurant.neighborhood}, {city.name}, {province.name}</dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>{restaurant.address}</dd>
+              </div>
+              <div>
+                <dt>Chinese address</dt>
+                <dd class="chinese">{restaurant.addressZh ?? '待核验'}</dd>
+              </div>
+              <div>
+                <dt>Opening hours</dt>
+                <dd>{restaurant.hours}</dd>
+              </div>
+              <div>
+                <dt>English menu</dt>
+                <dd>{restaurant.englishMenu}</dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>{restaurant.phone ?? 'Not verified'}</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  {restaurant.website ? (
+                    <a href={restaurant.website} target="_blank" rel="noopener noreferrer">
+                      Official website
+                    </a>
+                  ) : (
+                    'Not verified'
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt>Last verified</dt>
+                <dd>{formatDate(restaurant.lastVerified)}</dd>
+              </div>
+            </dl>
+            <div class="map-panel" style="margin-top: 1.2rem;">
+              <div>
+                <h3>Search for the venue on a map.</h3>
+                <p>Use the map result to find a current address and phone number. Confirm details directly before travelling.</p>
+              </div>
+              <div class="map-panel__actions">
+                <a
+                  class="btn btn--primary btn--small"
+                  href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google Maps
+                </a>
+                <a
+                  class="btn btn--secondary btn--small"
+                  href={`https://maps.apple.com/?q=${mapQuery}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Apple Maps
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-section">
+            <div class="overview-layout">
+              <div>
+                <p class="eyebrow">Nearby seed notes</p>
+                <h2>More places to compare in {city.name}.</h2>
+                <div class="nearby-list">
+                  {nearby.map((item) => (
+                    <RestaurantCard restaurant={item} layout="horizontal" />
+                  ))}
+                </div>
+              </div>
+              <aside class="summary-card summary-card--accent">
+                <h3>Know this place?</h3>
+                <p>Send a recent menu photo, opening-hours update or a correction to the address.</p>
+                <a class="btn btn--secondary btn--small" href={`/corrections/?page=${encodeURIComponent(path)}`}>
+                  Report an issue
+                </a>
+              </aside>
+            </div>
+          </section>
+        </article>
+
+        <aside class="detail-aside">
+          <div class="verification-panel">
+            <p class="eyebrow">Verification</p>
+            <h2>Needs review</h2>
+            <p><strong>Status:</strong> Prototype seed listing</p>
+            <p><strong>Last checked:</strong> {formatDate(restaurant.lastVerified)}</p>
+            <p><strong>Editorial treatment:</strong> Not yet a recommendation; no ads shown.</p>
+            <a class="text-link" href="/corrections/">Send an update <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

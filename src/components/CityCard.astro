@@ -1,0 +1,38 @@
+---
+import type { City } from '../data/types';
+import { getDish } from '../data/dishes';
+import { imageDimensions, imageSrcSet } from '../lib/images';
+
+interface Props {
+  city: City;
+  eager?: boolean;
+}
+
+const { city, eager = false } = Astro.props;
+const size = imageDimensions(city.heroImage);
+const dishes = city.topDishSlugs.slice(0, 3).map(getDish).filter((dish) => dish !== undefined);
+---
+
+<a class="city-card" href={`/provinces/${city.provinceSlug}/${city.slug}/`}>
+  <div class="city-card__media">
+    <img
+      src={city.heroImage}
+      alt={city.heroAlt}
+      width={size.width}
+      height={size.height}
+      srcset={imageSrcSet(city.heroImage)}
+      sizes="(max-width: 760px) calc(100vw - 28px), 50vw"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </div>
+  <div class="city-card__body">
+    <p class="eyebrow">City guide</p>
+    <h3>{city.name} <span>{city.nameZh}</span></h3>
+    <p>{city.tagline}</p>
+    <div class="city-card__dishes">
+      {dishes.map((dish) => <span>{dish.name}</span>)}
+    </div>
+    <span class="text-link">Plan what to eat <span aria-hidden="true">→</span></span>
+  </div>
+</a>

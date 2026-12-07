@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Disclaimer"
+  description="Important limitations for Xiamian’s restaurant notes, recipes, allergen guidance, prices, opening hours and travel information."
+  noindex
+>
+  <section class="container page-hero page-hero--compact">
+    <Breadcrumbs items={[{ label: 'Disclaimer' }]} />
+    <div class="page-hero__copy">
+      <p class="eyebrow">Legal</p>
+      <h1>What this guide cannot promise.</h1>
+      <p class="page-hero__lede">
+        Restaurant details change, recipes vary and allergies are serious. Read this before using
+        Xiamian as the basis for a meal or a trip.
+      </p>
+      <p class="legal-meta">Effective 7 December 2026 · Prototype edition</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow prose">
+      <h2>Prototype restaurant data</h2>
+      <p>
+        Every restaurant listing in this prototype is seed data and marked “Needs review”.
+        Addresses, branches, opening hours, prices, English menus, phone numbers and current
+        quality have not been independently verified. A name being present is not a
+        recommendation.
+      </p>
+
+      <h2>Prices and hours</h2>
+      <p>
+        Prices and hours are illustrative or deliberately left unverified until checked. Restaurant
+        menus change with seasons, branches and ownership. Confirm directly before making a special
+        trip or relying on a particular dish.
+      </p>
+
+      <h2>Recipes and food safety</h2>
+      <p>
+        Recipes marked as prototype drafts have not been kitchen-tested. You are responsible for
+        safe storage, hygiene, cooking temperatures and safe handling of meat, seafood, eggs and
+        allergens. Adjust cooking times for your equipment.
+      </p>
+
+      <h2>Allergens and dietary information</h2>
+      <p>
+        Allergen notes are general guidance based on common recipes. Restaurant stocks, marinades,
+        sauces and shared equipment can introduce ingredients not listed. For a serious allergy,
+        speak directly with the restaurant and make a risk assessment rather than relying on this
+        website.
+      </p>
+
+      <h2>Translations and regional variation</h2>
+      <p>
+        Chinese names, pinyin and English descriptions are provided to help with recognition and
+        ordering. Regional recipes use different names and preparations. One restaurant’s version
+        may not match another’s, and a dish name does not guarantee a fixed ingredient list.
+      </p>
+
+      <h2>Travel and venue access</h2>
+      <p>
+        We do not guarantee accessibility, hygiene, service standards, queue times, payment methods
+        or availability. Check independently and follow local advice and regulations.
+      </p>
+
+      <h2>External links and advertising</h2>
+      <p>
+        Third-party maps and websites are outside Xiamian’s control. Advertising, when enabled, is
+        separate from editorial content and does not constitute endorsement. See the
+        <a href="/privacy/">privacy policy</a> for advertising data practices.
+      </p>
+
+      <h2>Corrections</h2>
+      <p>
+        If you find an error, report it with the page URL and a source where possible:
+        <a href="/corrections/">corrections form</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

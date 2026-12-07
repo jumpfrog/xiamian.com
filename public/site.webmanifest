@@ -1,0 +1,17 @@
+{
+  "name": "Xiamian",
+  "short_name": "Xiamian",
+  "description": "Chinese food by province, city and dish.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5efe4",
+  "theme_color": "#b6402b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How Xiamian handles data, cookies, email and future Google AdSense advertising, including privacy choices for readers."
+  noindex
+>
+  <section class="container page-hero page-hero--compact">
+    <Breadcrumbs items={[{ label: 'Privacy' }]} />
+    <div class="page-hero__copy">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy policy.</h1>
+      <p class="page-hero__lede">
+        This page explains what the current prototype collects, what future advertising may
+        collect, and the choices available to readers.
+      </p>
+      <p class="legal-meta">Effective 7 December 2026 · Prototype edition</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-layout">
+      <article class="prose">
+        <h2>1. Who we are</h2>
+        <p>
+          Xiamian (<strong>xiamian.com</strong>) is an independent English-language food guide.
+          For privacy questions, contact
+          <a href={`mailto:${site.email}?subject=Xiamian%20privacy%20request`}>{site.email}</a>.
+        </p>
+
+        <h2>2. The short version</h2>
+        <ul>
+          <li>Xiamian does not offer accounts, logins, saved profiles or server-side search.</li>
+          <li>Site search runs against a static index downloaded by the browser; search terms are not sent to an application database.</li>
+          <li>Corrections and contact currently happen through your own email app.</li>
+          <li>The prototype does not currently load Google AdSense or other advertising scripts.</li>
+          <li>When advertising begins, third-party ad technology may use cookies and similar identifiers, subject to consent where required.</li>
+        </ul>
+
+        <h2>3. Information processed when you visit</h2>
+        <p>
+          The hosting and network providers that deliver this static site may process standard
+          technical request data, such as IP address, browser type, requested URL, referring page,
+          device information and timestamps. This is necessary to serve pages, protect the site
+          and diagnose failures. The planned hosting platform is Cloudflare Pages; its own privacy
+          terms also apply.
+        </p>
+        <p>
+          We do not currently use a first-party analytics product. If analytics is added later,
+          this policy will identify the provider, the purpose and the available opt-out mechanism.
+        </p>
+
+        <h2>4. Search</h2>
+        <p>
+          The search interface loads a search index and runs queries in your browser. Search terms
+          are written into the page URL so a result page can be shared or reloaded. Avoid entering
+          sensitive personal information into any search box.
+        </p>
+
+        <h2>5. Email and correction reports</h2>
+        <p>
+          If you contact us by email or use the corrections form, we receive the information you
+          choose to send, such as your email address, the page URL, the issue description and any
+          source you provide. We use it to review the report, ask follow-up questions and maintain
+          an editorial record. Do not send sensitive personal information.
+        </p>
+        <p>
+          Correction correspondence is kept only as long as reasonably necessary to handle the
+          request and document the editorial change, unless a longer period is required by law.
+        </p>
+
+        <h2>6. Cookies and similar technologies</h2>
+        <p>
+          The current prototype does not intentionally set editorial or advertising cookies. The
+          hosting provider may use strictly necessary security cookies or similar technology at
+          the network edge. See the <a href="/cookies/">cookie policy</a> for the current list.
+        </p>
+
+        <h2>7. Google AdSense and third-party advertising</h2>
+        <p>
+          Xiamian plans to use Google AdSense as its only advertising revenue source. When
+          advertising is enabled:
+        </p>
+        <ul>
+          <li>Google and its partners may use cookies, web beacons or device identifiers to serve, measure and limit ads.</li>
+          <li>Depending on your region and consent choices, ads may be personalised using prior browsing activity.</li>
+          <li>Google may process data under its own privacy terms and may combine it with data from other Google services.</li>
+          <li>Xiamian will use a Google-certified consent management platform before serving personalised ads in the EEA, UK and Switzerland.</li>
+          <li>Advertising is not placed in search results, legal pages, 404 pages or pages whose listings remain unverified.</li>
+        </ul>
+        <p>
+          Learn more from Google’s
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            “How Google uses information from sites or apps that use our services”
+          </a>
+          page. You can manage personalised advertising through
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
+            Google Ads Settings
+          </a>.
+        </p>
+
+        <h2>8. Legal bases</h2>
+        <p>
+          Where data-protection law requires a legal basis, we rely on: legitimate interests in
+          operating and securing the site; consent for optional advertising or analytics where
+          required; the necessity of processing to respond to a request you initiate; and
+          compliance with legal obligations. Consent can be withdrawn through the consent
+          interface when one is active.
+        </p>
+
+        <h2>9. Your privacy rights</h2>
+        <p>
+          Depending on your location, you may have rights to access, correct, delete, restrict or
+          object to the processing of personal data, to request portability, or to withdraw
+          consent. You may also have the right to complain to a local data-protection authority.
+        </p>
+        <p>
+          Send requests to
+          <a href={`mailto:${site.email}?subject=Xiamian%20privacy%20request`}>{site.email}</a>.
+          We may need to ask for enough information to identify and verify the request. Because
+          Xiamian has no user accounts, we may not hold data that can be associated with you.
+        </p>
+        <p>
+          For California residents, Xiamian does not sell personal information or share it for
+          cross-context behavioural advertising in the current prototype. If personalised
+          advertising is enabled, opt-out and Do Not Sell/Share controls will be provided through
+          the consent interface. Xiamian does not knowingly sell or share the personal information
+          of consumers under 16.
+        </p>
+
+        <h2>10. International transfers</h2>
+        <p>
+          Website requests and email may be processed in countries other than your own. Where
+          required, our service providers are expected to use appropriate contractual or legal
+          safeguards. Third-party providers such as Google and Cloudflare maintain their own
+          safeguards and privacy documentation.
+        </p>
+
+        <h2>11. Security and retention</h2>
+        <p>
+          We use reasonable technical measures appropriate to a static editorial site, including
+          HTTPS, static file delivery and limited data collection. No method of transmission or
+          storage is perfectly secure. Retention periods vary by data type and purpose; email is
+          retained only while there is a legitimate editorial or operational need.
+        </p>
+
+        <h2>12. Children</h2>
+        <p>
+          Xiamian is not directed to children under 13 and does not knowingly collect personal
+          information from them. Contact us if you believe a child has submitted personal
+          information so it can be reviewed and removed where appropriate.
+        </p>
+
+        <h2>13. Changes to this policy</h2>
+        <p>
+          The policy will be updated when analytics, advertising, forms or other data processing
+          changes. Material changes will be reflected by a new effective date. Continued use after
+          an update does not override rights you have under applicable law.
+        </p>
+
+        <h2>14. Contact</h2>
+        <p>
+          Privacy questions:
+          <a href={`mailto:${site.email}?subject=Xiamian%20privacy%20request`}>{site.email}</a>.
+        </p>
+      </article>
+
+      <aside class="legal-aside">
+        <p>Related</p>
+        <a href="/cookies/">Cookies</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/contact/">Contact</a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

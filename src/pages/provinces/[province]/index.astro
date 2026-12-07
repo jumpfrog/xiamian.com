@@ -1,0 +1,254 @@
+---
+import type { Province } from '../../../data/types';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import DishCard from '../../../components/DishCard.astro';
+import CityCard from '../../../components/CityCard.astro';
+import FaqList from '../../../components/FaqList.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import ImageCredit from '../../../components/ImageCredit.astro';
+import ProvinceCard from '../../../components/ProvinceCard.astro';
+import { provinces } from '../../../data/provinces';
+import { citiesForProvince } from '../../../data/cities';
+import { dishesForProvince, getDish } from '../../../data/dishes';
+import { formatDate } from '../../../lib/format';
+import {
+  breadcrumbSchema,
+  faqSchema,
+  itemListSchema,
+  provinceArticleSchema
+} from '../../../lib/schema';
+import { imageDimensions, imageSrcSet } from '../../../lib/images';
+
+interface Props {
+  province: Province;
+}
+
+export function getStaticPaths() {
+  return provinces.map((province) => ({
+    params: { province: province.slug },
+    props: { province }
+  }));
+}
+
+const { province } = Astro.props;
+const cities = citiesForProvince(province.slug);
+const provinceDishes = dishesForProvince(province.slug);
+const signatureDishes = province.signatureDishSlugs
+  .map(getDish)
+  .filter((dish) => dish !== undefined);
+const recipes = provinceDishes.filter((dish) => dish.recipe);
+const otherProvinces = provinces.filter((item) => item.slug !== province.slug);
+const path = `/provinces/${province.slug}/`;
+const heroSize = imageDimensions(province.heroImage);
+
+const schema = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Provinces', path: '/provinces/' },
+    { name: province.name, path }
+  ]),
+  provinceArticleSchema(province, path),
+  itemListSchema(
+    `Signature dishes from ${province.name}`,
+    signatureDishes.map((dish) => ({
+      name: dish.name,
+      path: `/dishes/${dish.slug}/`
+    }))
+  ),
+  faqSchema(province.faq)
+];
+---
+
+<BaseLayout
+  title={`${province.name} Food Guide: What to Eat & Where to Try It`}
+  description={province.intro[0].slice(0, 158)}
+  image={province.heroImage}
+  imageAlt={province.heroAlt}
+  type="article"
+  pagefindType="Province"
+  preloadImage={province.heroImage}
+  schema={schema}
+>
+    <section class="container page-hero">
+      <Breadcrumbs
+        items={[
+          { label: 'Provinces', href: '/provinces/' },
+          { label: province.name }
+        ]}
+      />
+      <div class="page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow">{province.region}</p>
+          <h1>{province.name} Food Guide <span class="chinese">{province.nameZh}</span></h1>
+          <p class="page-hero__lede">{province.tagline}</p>
+          <div class="tag-row">
+            {province.cuisineTags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+          <div class="hero-aside">
+            <span class="hero-aside__item">Best season: {province.bestSeason}</span>
+            <span class="hero-aside__item">
+              {cities.length} city guide{cities.length === 1 ? '' : 's'} ·
+              {' '}{signatureDishes.length} signature dishes
+            </span>
+            <span class="hero-aside__item">
+              Last reviewed {formatDate(province.lastReviewed)} ·
+              {' '}{province.dataStatus === 'seed' ? 'seed editorial data' : 'verified data'}
+            </span>
+          </div>
+        </div>
+        <div>
+          <div class="page-hero__media">
+            <img
+              src={province.heroImage}
+              alt={province.heroAlt}
+              width={heroSize.width}
+              height={heroSize.height}
+              srcset={imageSrcSet(province.heroImage)}
+              sizes="(max-width: 760px) calc(100vw - 28px), 40vw"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <ImageCredit file={province.heroCreditFile} />
+        </div>
+      </div>
+
+      <dl class="quick-facts">
+        <div class="quick-facts__item">
+          <dt>Region</dt>
+          <dd>{province.region}</dd>
+        </div>
+        <div class="quick-facts__item">
+          <dt>Best season</dt>
+          <dd>{province.bestSeason}</dd>
+        </div>
+        <div class="quick-facts__item">
+          <dt>Food cities</dt>
+          <dd>{cities.map((city) => city.name).join(', ')}</dd>
+        </div>
+        <div class="quick-facts__item">
+          <dt>Signature dishes</dt>
+          <dd>{signatureDishes.length} in this guide</dd>
+        </div>
+        <div class="quick-facts__item">
+          <dt>Data status</dt>
+          <dd>{province.dataStatus === 'seed' ? 'Seed / review open' : 'Verified'}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="overview-layout">
+          <div>
+            <p class="eyebrow">The short version</p>
+            <h2>What defines the food.</h2>
+            {province.intro.map((paragraph) => (
+              <p class="copy copy--large">{paragraph}</p>
+            ))}
+            <div class="prototype-note" style="margin-top: 1.4rem;">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                <path d="M12 8v5m0 3.5v.5M10.2 3.9 2.5 17.2A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.8L13.8 3.9a2 2 0 0 0-3.6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <p>This guide is part of the prototype edition. Dish content is editorial seed copy; restaurant details are explicitly marked as unverified.</p>
+            </div>
+          </div>
+          <aside class="summary-card summary-card--accent">
+            <p class="eyebrow">At the table</p>
+            <h3>Start with contrast.</h3>
+            <p>Order across textures and temperatures: something cooling, something crisp, a bowl of noodles and one dish built around fermented flavor.</p>
+            <a class="text-link" href="#signature-dishes">See signature dishes <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <SectionHeading
+          eyebrow="Where to base yourself"
+          title={`Cities to eat in ${province.name}.`}
+          description="Each city guide starts with the dishes worth planning a day around, then adds neighborhoods, practical tips and restaurant notes."
+        />
+        <div class="grid grid--2">
+          {cities.map((city) => <CityCard city={city} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="signature-dishes">
+      <div class="container">
+        <SectionHeading
+          eyebrow="Signature dishes"
+          title="What to know before you order."
+          description="The dish pages connect flavor, origin, Chinese names, recipes where useful, and restaurants that specialize in them."
+          href="/dishes/"
+          linkLabel="Browse all dishes"
+        />
+        <div class="grid grid--3">
+          {signatureDishes.map((dish) => <DishCard dish={dish} />)}
+        </div>
+        <AdSlot />
+      </div>
+    </section>
+
+    {recipes.length > 0 && (
+      <section class="section section--tight">
+        <div class="container">
+          <SectionHeading
+            eyebrow="Cook at home"
+            title={`Bring ${province.name} into your kitchen.`}
+            description="These dishes have prototype recipes with ingredient substitutions and a clear testing status."
+          />
+          <div class="recipe-teaser-grid">
+            {recipes.map((dish) => (
+              <a class="recipe-teaser" href={`/dishes/${dish.slug}/#recipe`}>
+                <div class="recipe-teaser__top">
+                  <p>{dish.type} · {dish.pinyin}</p>
+                  <h3>{dish.name}</h3>
+                  <span class="recipe-teaser__zh">{dish.nameZh}</span>
+                </div>
+                <div class="recipe-teaser__meta">
+                  <span>Serves {dish.recipe?.servings}</span>
+                  <span>{dish.recipe?.prepTime} prep</span>
+                  <span>{dish.recipe?.difficulty}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section">
+      <div class="container">
+        <div class="overview-layout">
+          <div>
+            <p class="eyebrow">Good questions</p>
+            <h2>{province.name} food FAQ</h2>
+            <FaqList items={province.faq} openFirst />
+          </div>
+          <aside class="summary-card">
+            <h3>Help us make this useful.</h3>
+            <p>Found a closed restaurant, an outdated detail or a recipe problem? Send the page URL and what needs checking.</p>
+            <a class="btn btn--secondary btn--small" href="/corrections/">Report an issue</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <SectionHeading
+          eyebrow="Keep exploring"
+          title="Compare another region."
+          description="The differences between provinces are often the fastest way to understand one cuisine."
+        />
+        <div class="grid grid--2">
+          {otherProvinces.map((item) => <ProvinceCard province={item} />)}
+        </div>
+      </div>
+    </section>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import { getCity } from '../data/cities';
+import type { Restaurant } from '../data/types';
+import { getDish } from '../data/dishes';
+import { imageDimensions, imageSrcSet } from '../lib/images';
+import { formatDate } from '../lib/format';
+
+interface Props {
+  restaurant: Restaurant;
+  eager?: boolean;
+  layout?: 'vertical' | 'horizontal';
+}
+
+const { restaurant, eager = false, layout = 'vertical' } = Astro.props;
+const city = getCity(restaurant.citySlug);
+const size = imageDimensions(restaurant.image);
+const mustOrder = restaurant.mustOrderSlugs.map(getDish).filter((dish) => dish !== undefined);
+---
+
+<article class:list={['restaurant-card', { 'restaurant-card--horizontal': layout === 'horizontal' }]}>
+  <a class="restaurant-card__media" href={`/restaurants/${restaurant.slug}/`} tabindex="-1" aria-hidden="true">
+    <img
+      src={restaurant.image}
+      alt=""
+      width={size.width}
+      height={size.height}
+      srcset={imageSrcSet(restaurant.image)}
+      sizes="(max-width: 760px) calc(100vw - 28px), 50vw"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="status-flag">Needs review</span>
+  </a>
+  <div class="restaurant-card__body">
+    <p class="restaurant-card__location">{city?.name} · {restaurant.neighborhood} · {restaurant.priceRange}</p>
+    <h3><a href={`/restaurants/${restaurant.slug}/`}>{restaurant.name}</a></h3>
+    <p class="restaurant-card__chinese">{restaurant.nameZh}</p>
+    <p class="restaurant-card__why">{restaurant.why}</p>
+    <div class="restaurant-card__order">
+      <p>Worth ordering</p>
+      <div class="tag-row">
+        {mustOrder.map((dish) => (
+          <a class="tag tag--link" href={`/dishes/${dish.slug}/`}>{dish.name}</a>
+        ))}
+      </div>
+    </div>
+    <dl class="restaurant-card__facts">
+      <div><dt>English menu</dt><dd>{restaurant.englishMenu}</dd></div>
+      <div><dt>Hours</dt><dd>{restaurant.hours}</dd></div>
+      <div><dt>Checked</dt><dd>{formatDate(restaurant.lastVerified)}</dd></div>
+    </dl>
+    <a class="text-link restaurant-card__link" href={`/restaurants/${restaurant.slug}/`}>
+      View place details <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

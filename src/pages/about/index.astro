@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout
+  title="About Xiamian & Editorial Method"
+  description="How Xiamian is built: regional food guides, recipe testing standards, restaurant verification, correction policy and how the site plans to make money."
+  pagefindType="Guide"
+>
+  <section class="container page-hero page-hero--compact">
+    <Breadcrumbs items={[{ label: 'About' }]} />
+    <div class="page-hero__copy">
+      <p class="eyebrow">About the project</p>
+      <h1>A field guide, with its working visible.</h1>
+      <p class="page-hero__lede">
+        Xiamian is an independent English-language guide to Chinese food by province, city and
+        dish. It is designed for search, for small screens and for readers who need to know how a
+        recommendation was made.
+      </p>
+      <div class="page-hero__meta">
+        <span class="tag">Prototype edition</span>
+        <span class="tag">SEO-first, no paid traffic</span>
+        <span class="tag">AdSense-only business model</span>
+      </div>
+      <p class="legal-meta">Last updated 7 December 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-layout">
+      <article class="prose">
+        <h2>What Xiamian is</h2>
+        <p>
+          The name <strong>虾面</strong> pairs the Chinese character for shrimp with the character
+          for noodles: a small, appetizing image rather than a claim to cover every branch of
+          Chinese cooking. The site is organized by place because regional context is the fastest
+          way to explain why a dish tastes the way it does.
+        </p>
+        <p>
+          Province pages describe the broad food culture. City pages help with the practical
+          decision of what to eat and where to start. Dish pages carry the explainer, recipe and
+          restaurant recommendations. Restaurant pages are being prepared as a separate layer so
+          the same place can be linked from multiple dish and city pages without duplicating
+          content.
+        </p>
+
+        <h2 id="data-status">What “seed” and “verified” mean</h2>
+        <p>
+          This build is a prototype. It uses the same data model and page templates as the planned
+          public site, but the editorial records are deliberately transparent about their status.
+        </p>
+        <ul>
+          <li>
+            <strong>Seed data</strong> means a page is structurally complete but not yet ready to
+            be treated as verified travel or cooking advice. Restaurant hours, addresses and
+            quality are not confirmed.
+          </li>
+          <li>
+            <strong>Verified</strong> will mean an editor has checked the listing or recipe against
+            the standard below and added a real review date. No restaurant currently carries that
+            status.
+          </li>
+          <li>
+            <strong>Needs review</strong> appears on every restaurant listing in this edition. The
+            page remains online so the structure can be tested, but it is not presented as a
+            recommendation.
+          </li>
+        </ul>
+        <div class="callout callout--warning">
+          <p>
+            Restaurant names and likely dishes are included as research prompts only. Addresses,
+            opening hours, English menus and current quality must be checked before a visit.
+          </p>
+        </div>
+
+        <h2>How restaurant recommendations will work</h2>
+        <p>
+          A place will not be marked verified from a directory listing alone. The working standard
+          is at least one direct or recent on-the-ground check, or two trustworthy sources that
+          agree on the essentials. Editors will record the date and what changed.
+        </p>
+        <ul>
+          <li>Name, branch, street-level location and current opening hours.</li>
+          <li>At least one recommended dish, ordered and evaluated against the regional reference.</li>
+          <li>Practical visitor details: queue, English menu, payment and booking where relevant.</li>
+          <li>A review date and contact route for corrections.</li>
+        </ul>
+        <p>
+          Payment does not buy inclusion, a higher position or a better description. There are no
+          paid rankings in this project.
+        </p>
+
+        <h2>How recipes will be tested</h2>
+        <p>
+          The four recipes currently online are clearly marked as drafts and have not been
+          kitchen-tested. Before they carry a tested status, they should be cooked at least once
+          with the published quantities, photographed, and revised where the instructions fail.
+        </p>
+        <ul>
+          <li>Metric and imperial amounts for every substantive ingredient.</li>
+          <li>Specific substitutions, not vague “use another sauce” instructions.</li>
+          <li>A success cue for each important step and a note on common failure points.</li>
+          <li>A named tester, test date and visible change history.</li>
+        </ul>
+        <p>
+          A recipe is a working document, not a claim of authenticity. Regional cooks disagree,
+          and home equipment changes results. The test log matters more than a decorative label.
+        </p>
+
+        <h2 id="how-we-make-money">How Xiamian plans to make money</h2>
+        <p>
+          The planned revenue model is <strong>Google AdSense only</strong>. Xiamian does not run
+          paid traffic, sponsored rankings, restaurant affiliate deals or paid recipe placement.
+          The site is currently a prototype and does not load an advertising script.
+        </p>
+        <ul>
+          <li>No advertising in the first viewport, search results, 404 pages or legal pages.</li>
+          <li>No ad in the middle of recipe steps.</li>
+          <li>No ad on a restaurant page while its information remains unverified.</li>
+          <li>At most three ads per content page, in fixed containers that do not cover content.</li>
+          <li>A Google-certified consent mechanism will be configured before serving ads to readers in regulated regions.</li>
+        </ul>
+
+        <h2>Corrections and updates</h2>
+        <p>
+          Facts drift: restaurants close, prices change and recipes improve. Use the
+          <a href="/corrections/">corrections page</a> to send a page URL and a specific issue.
+          Corrections are reviewed before publication, and the review date is updated when a change
+          is made.
+        </p>
+
+        <h2>Technology and access</h2>
+        <p>
+          Xiamian is built as a static site and is designed to deploy to Cloudflare Pages on the
+          free plan. There is no login, database or server-side personalisation. Search is a
+          build-time index loaded in the browser. The site is designed from 360px upward and aims
+          to keep reading, filtering and printing usable on a phone.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Editorial, correction and general enquiries:
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </article>
+
+      <aside class="legal-aside">
+        <p>On this page</p>
+        <a href="#data-status">Data status</a>
+        <a href="#how-we-make-money">Revenue & independence</a>
+        <a href="/corrections/">Corrections</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

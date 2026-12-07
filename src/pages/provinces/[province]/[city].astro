@@ -1,0 +1,454 @@
+---
+import type { City } from '../../../data/types';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import DishCard from '../../../components/DishCard.astro';
+import RestaurantCard from '../../../components/RestaurantCard.astro';
+import FaqList from '../../../components/FaqList.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import ImageCredit from '../../../components/ImageCredit.astro';
+import { cities } from '../../../data/cities';
+import { getProvince } from '../../../data/provinces';
+import { getDish } from '../../../data/dishes';
+import { restaurantsForCity } from '../../../data/restaurants';
+import { formatDate } from '../../../lib/format';
+import {
+  breadcrumbSchema,
+  faqSchema,
+  itemListSchema
+} from '../../../lib/schema';
+import { imageDimensions, imageSrcSet } from '../../../lib/images';
+
+interface Props {
+  city: City;
+}
+
+export function getStaticPaths() {
+  return cities.map((city) => ({
+    params: {
+      province: city.provinceSlug,
+      city: city.slug
+    },
+    props: { city }
+  }));
+}
+
+const { city } = Astro.props;
+const province = getProvince(city.provinceSlug);
+if (!province) {
+  throw new Error(`Missing province for ${city.slug}`);
+}
+
+const topDishes = city.topDishSlugs.map(getDish).filter((dish) => dish !== undefined);
+const restaurants = restaurantsForCity(city.slug);
+const recipes = topDishes.filter((dish) => dish.recipe);
+const neighborhoods = [...new Set(restaurants.map((restaurant) => restaurant.neighborhood))];
+const prices = [...new Set(restaurants.map((restaurant) => restaurant.priceRange))];
+const menuStatuses = [...new Set(restaurants.map((restaurant) => restaurant.englishMenu))];
+const path = `/provinces/${province.slug}/${city.slug}/`;
+const mapQuery = encodeURIComponent(city.mapQuery);
+const heroSize = imageDimensions(city.heroImage);
+
+const schema = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Provinces', path: '/provinces/' },
+    { name: province.name, path: `/provinces/${province.slug}/` },
+    { name: city.name, path }
+  ]),
+  itemListSchema(
+    `Dishes to eat in ${city.name}`,
+    topDishes.map((dish) => ({
+      name: dish.name,
+      path: `/dishes/${dish.slug}/`
+    }))
+  ),
+  itemListSchema(
+    `Restaurant notes for ${city.name}`,
+    restaurants.map((restaurant) => ({
+      name: restaurant.name,
+      path: `/restaurants/${restaurant.slug}/`
+    }))
+  ),
+  faqSchema(city.faq)
+];
+---
+
+<BaseLayout
+  title={`What to Eat in ${city.name}: ${topDishes.length} Dishes & Restaurant Notes`}
+  description={city.intro[0].slice(0, 158)}
+  image={city.heroImage}
+  imageAlt={city.heroAlt}
+  type="article"
+  pagefindType="City"
+  preloadImage={city.heroImage}
+  schema={schema}
+>
+  <section class="container page-hero">
+    <Breadcrumbs
+      items={[
+        { label: 'Provinces', href: '/provinces/' },
+        { label: province.name, href: `/provinces/${province.slug}/` },
+        { label: city.name }
+      ]}
+    />
+    <div class="page-hero__grid">
+      <div class="page-hero__copy">
+        <p class="eyebrow">{province.name} · City food guide</p>
+        <h1>What to Eat in {city.name} <span class="chinese">{city.nameZh}</span></h1>
+        <p class="page-hero__lede">{city.tagline}</p>
+        <div class="page-hero__meta">
+          <span class="tag">{topDishes.length} top dishes</span>
+          <span class="tag">{restaurants.length} restaurant notes</span>
+          <span class="tag">{recipes.length} home recipes</span>
+          <span class="tag">Seed edition</span>
+        </div>
+        <div class="hero-aside">
+          <span class="hero-aside__item">
+            Restaurant details: not yet independently verified. Check before visiting.
+          </span>
+          <span class="hero-aside__item">
+            City guide prepared {formatDate(city.lastVerified ?? '2026-12-07')} ·
+            {' '}restaurants {formatDate(city.lastVerified).toLowerCase()}
+          </span>
+        </div>
+      </div>
+      <div>
+        <div class="page-hero__media">
+          <img
+            src={city.heroImage}
+            alt={city.heroAlt}
+            width={heroSize.width}
+            height={heroSize.height}
+            srcset={imageSrcSet(city.heroImage)}
+            sizes="(max-width: 760px) calc(100vw - 28px), 40vw"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <span class="page-hero__caption">Representative image · {city.name}</span>
+        </div>
+        <ImageCredit file={city.heroCreditFile} />
+      </div>
+    </div>
+
+    <dl class="quick-facts">
+      {city.quickFacts.map((fact) => (
+        <div class="quick-facts__item">
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="overview-layout">
+        <div>
+          <p class="eyebrow">First, orient yourself</p>
+          <h2>A city best understood through its meals.</h2>
+          {city.intro.map((paragraph) => (
+            <p class="copy copy--large">{paragraph}</p>
+          ))}
+        </div>
+        <aside class="summary-card summary-card--accent">
+          <p class="eyebrow">A simple plan</p>
+          <h3>Eat with the clock.</h3>
+          <p>Order one specialist snack, one sit-down dish and one thing you have never seen before. Keep the rest of the day flexible.</p>
+          <a class="text-link" href="#top-dishes">Start with the dishes <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="top-dishes">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Top dishes"
+        title={`What to eat first in ${city.name}.`}
+        description="A short, opinionated starting list. Each dish page explains flavor, ordering context and whether it can be recreated at home."
+        href="/dishes/"
+        linkLabel="All dishes"
+      />
+      <div class="grid grid--3">
+        {topDishes.map((dish) => <DishCard dish={dish} />)}
+      </div>
+      <AdSlot />
+    </div>
+  </section>
+
+  <section class="section" id="where-to-eat">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Where to eat"
+        title="Restaurant notes for the next step."
+        description="This prototype shows the comparison structure. Every listing is seed data and clearly marked “Needs review” until an editor verifies the address, hours and current offering."
+        href="/restaurants/"
+        linkLabel="All restaurant notes"
+      />
+
+      <div class="filter-panel">
+        <div class="filter-panel__top">
+          <p id="restaurant-filter-label">Narrow the shortlist</p>
+          <button class="filter-reset" type="button" data-restaurant-reset>Reset filters</button>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="restaurant-filter-label">
+          <div class="filter-field">
+            <label for="dish-filter">Dish</label>
+            <select id="dish-filter" data-dish-filter>
+              <option value="all">Any dish</option>
+              {topDishes.map((dish) => <option value={dish.slug}>{dish.name}</option>)}
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="neighborhood-filter">Neighborhood</label>
+            <select id="neighborhood-filter" data-neighborhood-filter>
+              <option value="all">Any neighborhood</option>
+              {neighborhoods.map((neighborhood) => (
+                <option value={neighborhood}>{neighborhood}</option>
+              ))}
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="price-filter">Price</label>
+            <select id="price-filter" data-price-filter>
+              <option value="all">Any price</option>
+              {prices.map((price) => <option value={price}>{price}</option>)}
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="menu-filter">English menu</label>
+            <select id="menu-filter" data-menu-filter>
+              <option value="all">Any status</option>
+              {menuStatuses.map((status) => <option value={status}>{status}</option>)}
+            </select>
+          </div>
+        </div>
+        <p class="filter-summary" data-restaurant-count aria-live="polite">
+          Showing {restaurants.length} of {restaurants.length} restaurant notes.
+        </p>
+      </div>
+
+      <div class="grid grid--2" data-restaurant-grid>
+        {restaurants.map((restaurant) => (
+          <div
+            data-restaurant-item
+            data-neighborhood={restaurant.neighborhood}
+            data-price={restaurant.priceRange}
+            data-menu={restaurant.englishMenu}
+            data-dishes={restaurant.mustOrderSlugs.join(' ')}
+          >
+            <RestaurantCard restaurant={restaurant} />
+          </div>
+        ))}
+      </div>
+
+      <div class="filter-empty" data-restaurant-empty hidden>
+        <h3>No restaurant note matches those filters.</h3>
+        <p>Try another dish or clear the filters to see the full seed list.</p>
+        <button class="btn btn--secondary btn--small" type="button" data-restaurant-reset>
+          Clear filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="map-panel">
+        <div>
+          <p class="eyebrow">Plan the route</p>
+          <h2>Open {city.name} in a map app.</h2>
+          <p>No third-party map script is loaded on page load. Use directions when you are ready, then check the restaurant’s current hours directly.</p>
+        </div>
+        <div class="map-panel__actions">
+          <a
+            class="btn btn--primary"
+            href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Maps
+          </a>
+          <a
+            class="btn btn--secondary"
+            href={`https://maps.apple.com/?q=${mapQuery}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apple Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Neighborhoods"
+        title="Where to spend your appetite."
+        description="Group meals by area instead of crossing the city for a single table. These are starting points, not boundaries."
+      />
+      <div class="neighborhood-grid">
+        {city.neighborhoods.map((neighborhood) => (
+          <article class="neighborhood-card">
+            <span>Neighborhood</span>
+            <h3>{neighborhood.name}</h3>
+            <p>{neighborhood.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {recipes.length > 0 && (
+    <section class="section section--tint">
+      <div class="container">
+        <SectionHeading
+          eyebrow="Cook it at home"
+          title={`Recipes from ${city.name}.`}
+          description="Prototype recipes include both metric and imperial amounts, ingredient substitutions and a clear testing status."
+        />
+        <div class="recipe-teaser-grid">
+          {recipes.map((dish) => (
+            <a class="recipe-teaser" href={`/dishes/${dish.slug}/#recipe`}>
+              <div class="recipe-teaser__top">
+                <p>{dish.type} · {dish.pinyin}</p>
+                <h3>{dish.name}</h3>
+                <span class="recipe-teaser__zh">{dish.nameZh}</span>
+              </div>
+              <div class="recipe-teaser__meta">
+                <span>Serves {dish.recipe?.servings}</span>
+                <span>{dish.recipe?.cookTime} cook</span>
+                <span>{dish.recipe?.difficulty}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="overview-layout">
+        <div>
+          <p class="eyebrow">Practical notes</p>
+          <h2>Before you sit down.</h2>
+          <ul class="practical-list">
+            {city.practicalTips.map((tip) => <li>{tip}</li>)}
+          </ul>
+        </div>
+        <aside class="summary-card">
+          <h3>Keep this guide honest.</h3>
+          <p>Restaurant hours and prices change. If this page sends you somewhere closed or different, report the page and what you found.</p>
+          <a class="btn btn--secondary btn--small" href="/corrections/">Report an issue</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="overview-layout">
+        <div>
+          <p class="eyebrow">Good questions</p>
+          <h2>{city.name} food FAQ</h2>
+          <FaqList items={city.faq} openFirst />
+        </div>
+        <aside class="summary-card summary-card--dark">
+          <p class="eyebrow eyebrow--light">Good to know</p>
+          <h3>Prices and opening hours are not guarantees.</h3>
+          <p>Confirm directly before a special trip. All restaurant entries in this prototype are unpublished seed data, not live recommendations.</p>
+          <a class="text-link text-link--light" href="/disclaimer/">Read the disclaimer <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+      <AdSlot />
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  const dishFilter = document.querySelector('[data-dish-filter]');
+  const neighborhoodFilter = document.querySelector('[data-neighborhood-filter]');
+  const priceFilter = document.querySelector('[data-price-filter]');
+  const menuFilter = document.querySelector('[data-menu-filter]');
+  const restaurantItems = [...document.querySelectorAll('[data-restaurant-item]')];
+  const restaurantCount = document.querySelector('[data-restaurant-count]');
+  const restaurantEmpty = document.querySelector('[data-restaurant-empty]');
+  const restaurantResetButtons = document.querySelectorAll('[data-restaurant-reset]');
+
+  function applyRestaurantFilters() {
+    if (!dishFilter || !neighborhoodFilter || !priceFilter || !menuFilter) return;
+
+    const dish = dishFilter.value;
+    const neighborhood = neighborhoodFilter.value;
+    const price = priceFilter.value;
+    const menu = menuFilter.value;
+    let shown = 0;
+
+    restaurantItems.forEach((item) => {
+      const dishMatch = dish === 'all' || item.dataset.dishes.split(' ').includes(dish);
+      const neighborhoodMatch =
+        neighborhood === 'all' || item.dataset.neighborhood === neighborhood;
+      const priceMatch = price === 'all' || item.dataset.price === price;
+      const menuMatch = menu === 'all' || item.dataset.menu === menu;
+      const matches = dishMatch && neighborhoodMatch && priceMatch && menuMatch;
+      item.hidden = !matches;
+      if (matches) shown += 1;
+    });
+
+    if (restaurantCount) {
+      restaurantCount.textContent =
+        `Showing ${shown} of ${restaurantItems.length} restaurant notes.`;
+    }
+    if (restaurantEmpty) {
+      restaurantEmpty.hidden = shown !== 0;
+    }
+
+    const params = new URLSearchParams();
+    if (dish !== 'all') params.set('dish', dish);
+    if (neighborhood !== 'all') params.set('neighborhood', neighborhood);
+    if (price !== 'all') params.set('price', price);
+    if (menu !== 'all') params.set('menu', menu);
+    const nextUrl = params.toString() ? `${location.pathname}?${params}` : location.pathname;
+    history.replaceState(null, '', nextUrl);
+  }
+
+  function resetRestaurantFilters() {
+    if (!dishFilter || !neighborhoodFilter || !priceFilter || !menuFilter) return;
+    dishFilter.value = 'all';
+    neighborhoodFilter.value = 'all';
+    priceFilter.value = 'all';
+    menuFilter.value = 'all';
+    applyRestaurantFilters();
+  }
+
+  const initialParams = new URLSearchParams(location.search);
+  [
+    [dishFilter, 'dish'],
+    [neighborhoodFilter, 'neighborhood'],
+    [priceFilter, 'price'],
+    [menuFilter, 'menu']
+  ].forEach(([select, key]) => {
+    const value = initialParams.get(key);
+    if (
+      select instanceof HTMLSelectElement &&
+      value &&
+      [...select.options].some((option) => option.value === value)
+    ) {
+      select.value = value;
+    }
+  });
+  applyRestaurantFilters();
+
+  dishFilter?.addEventListener('change', applyRestaurantFilters);
+  neighborhoodFilter?.addEventListener('change', applyRestaurantFilters);
+  priceFilter?.addEventListener('change', applyRestaurantFilters);
+  menuFilter?.addEventListener('change', applyRestaurantFilters);
+  restaurantResetButtons.forEach((button) =>
+    button.addEventListener('click', resetRestaurantFilters)
+  );
+</script>

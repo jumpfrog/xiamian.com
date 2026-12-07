@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout
+  title="Contact Xiamian"
+  description="Contact Xiamian about editorial corrections, accessibility, privacy or general questions. No paid restaurant placement is available."
+  noindex
+>
+  <section class="container page-hero page-hero--compact">
+    <Breadcrumbs items={[{ label: 'Contact' }]} />
+    <div class="page-hero__copy">
+      <p class="eyebrow">Contact</p>
+      <h1>Send the useful detail.</h1>
+      <p class="page-hero__lede">
+        For a correction, include the page URL and the specific change. For privacy or
+        accessibility questions, tell us what you need and how to reply.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h2>Editorial corrections</h2>
+          <p>Outdated hours, a closed venue, a recipe problem or a translation issue.</p>
+          <a href="/corrections/">Use the corrections form →</a>
+        </article>
+        <article class="contact-card">
+          <h2>General enquiries</h2>
+          <p>Questions about the guide, accessibility or the editing process.</p>
+          <a href={`mailto:${site.email}?subject=Xiamian%20enquiry`}>{site.email}</a>
+        </article>
+        <article class="contact-card">
+          <h2>Privacy requests</h2>
+          <p>Access, deletion or other data questions. We do not currently offer accounts.</p>
+          <a href={`mailto:${site.email}?subject=Xiamian%20privacy%20request`}>
+            Email the privacy contact
+          </a>
+        </article>
+      </div>
+
+      <div class="prose" style="margin-top: 3rem;">
+        <h2>Advertising and partnerships</h2>
+        <p>
+          The planned revenue model is Google AdSense. Xiamian does not sell restaurant
+          placements, sponsored rankings or paid editorial coverage. Advertising enquiries that
+          require influencing an editorial recommendation are not a fit.
+        </p>
+        <h2>Response times</h2>
+        <p>
+          Correction reports are reviewed within three working days where possible. General
+          messages may take longer. A reply does not guarantee that a change will be published; we
+          verify the information first.
+        </p>
+        <h2>What not to send</h2>
+        <p>
+          Do not send passwords, payment-card details, identity documents or other sensitive
+          personal information by email. For a privacy request, describe the request and we will
+          arrange an appropriate verification method if needed.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

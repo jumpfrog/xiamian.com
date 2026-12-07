@@ -1,0 +1,19 @@
+---
+import { creditFor } from '../data/image-credits';
+
+interface Props {
+  file: string;
+  compact?: boolean;
+}
+
+const { file, compact = false } = Astro.props;
+const credit = creditFor(file);
+---
+
+{credit && (
+  <p class:list={['image-credit', { 'image-credit--compact': compact }]}>
+    <span>Photo: {credit.title} by {credit.artist}</span>
+    <span aria-hidden="true"> · </span>
+    <a href={credit.source} target="_blank" rel="noopener noreferrer">{credit.license}</a>
+  </p>
+)}

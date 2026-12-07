@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { provinces } from '../../data/provinces';
+import { cities } from '../../data/cities';
+import { dishes } from '../../data/dishes';
+
+const popularDishes = ['dan-dan-noodles', 'mapo-tofu', 'biang-biang-noodles', 'har-gow']
+  .map((slug) => dishes.find((dish) => dish.slug === slug))
+  .filter((dish) => dish !== undefined);
+---
+
+<BaseLayout
+  title="Search Chinese Dishes, Cities & Restaurants"
+  description="Search Xiamian by dish, city, province or restaurant name in English, pinyin or Chinese."
+  noindex
+>
+  <section class="container page-hero page-hero--compact">
+    <Breadcrumbs items={[{ label: 'Search' }]} />
+    <div class="page-hero__copy">
+      <p class="eyebrow">Full-site search</p>
+      <h1>Search the field guide.</h1>
+      <p class="page-hero__lede">
+        Try a dish, a city, a province, a restaurant or a Chinese name. Search results are
+        generated from the static site, with no database or tracking form.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="search-shell" data-pagefind-ignore>
+      <div class="search-panel">
+        <p class="search-status" data-search-status>
+          Loading the static search index…
+        </p>
+        <div id="search" aria-label="Search Xiamian"></div>
+        <noscript>
+          <p class="search-status search-status--error">
+            JavaScript is required for full search. Use the browse links below instead.
+          </p>
+        </noscript>
+      </div>
+
+      <div class="search-fallback">
+        <h2>Browse while you search.</h2>
+        <div class="search-fallback__grid">
+          {provinces.map((province) => (
+            <a class="search-fallback__link" href={`/provinces/${province.slug}/`}>
+              <span>Province</span>
+              <strong>{province.name} · {province.nameZh}</strong>
+            </a>
+          ))}
+          {cities.map((city) => (
+            <a class="search-fallback__link" href={`/provinces/${city.provinceSlug}/${city.slug}/`}>
+              <span>City</span>
+              <strong>{city.name} · {city.nameZh}</strong>
+            </a>
+          ))}
+          {popularDishes.map((dish) => (
+            <a class="search-fallback__link" href={`/dishes/${dish.slug}/`}>
+              <span>{dish.type}</span>
+              <strong>{dish.name} · {dish.nameZh}</strong>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  const status = document.querySelector('[data-search-status]');
+  const mount = document.querySelector('#search');
+  const query = new URLSearchParams(location.search).get('q') ?? '';
+
+  function showSearchError() {
+    if (!status) return;
+    status.classList.add('search-status--error');
+    status.innerHTML =
+      'The search index is not available in development. Run <strong>npm run build</strong> ' +
+      'and open the built site to test Pagefind. The browse links below remain available.';
+  }
+
+  function loadSearch() {
+    if (!mount) return;
+
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = '/pagefind/pagefind-ui.css';
+    document.head.append(stylesheet);
+
+    const script = document.createElement('script');
+    script.src = '/pagefind/pagefind-ui.js';
+    script.async = true;
+    script.onload = () => {
+      if (typeof window.PagefindUI !== 'function') {
+        showSearchError();
+        return;
+      }
+
+      const searchUi = new window.PagefindUI({
+        element: '#search',
+        showSubResults: false,
+        showImages: false,
+        excerptLength: 30,
+        resetStyles: false,
+        translations: {
+          placeholder: 'Dish, city, province or restaurant',
+          clear_search: 'Clear',
+          load_more: 'More results',
+          search_label: 'Search this site',
+          filters_label: 'Filter by',
+          zero_results: 'No results for [SEARCH_TERM]',
+          many_results: '[COUNT] results for [SEARCH_TERM]',
+          one_result: '1 result for [SEARCH_TERM]',
+          alt_search: 'No results for [SEARCH_TERM]. Showing results for [DIFFERENT_TERM] instead',
+          search_suggestion: 'Try another search or use the browse links below.',
+          searching: 'Searching…'
+        }
+      });
+
+      if (status) {
+        status.hidden = true;
+      }
+
+      const collapseMobileFilters = () => {
+        if (!window.matchMedia('(max-width: 760px)').matches) return;
+        mount.querySelectorAll('.pagefind-ui__filter-block[open]').forEach((details) => {
+          details.open = false;
+        });
+      };
+      collapseMobileFilters();
+      window.setTimeout(collapseMobileFilters, 250);
+
+      if (query) {
+        const input = mount.querySelector('.pagefind-ui__search-input');
+        if (input) input.value = query;
+        searchUi.triggerSearch(query);
+        window.setTimeout(collapseMobileFilters, 400);
+      }
+
+      let timer;
+      mount.addEventListener('input', (event) => {
+        if (!event.target.classList.contains('pagefind-ui__search-input')) return;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          const value = event.target.value.trim();
+          const params = new URLSearchParams(location.search);
+          if (value) {
+            params.set('q', value);
+          } else {
+            params.delete('q');
+          }
+          const next = params.toString()
+            ? `${location.pathname}?${params.toString()}`
+            : location.pathname;
+          history.replaceState(null, '', next);
+        }, 250);
+      });
+    };
+    script.onerror = showSearchError;
+    document.body.append(script);
+  }
+
+  loadSearch();
+</script>

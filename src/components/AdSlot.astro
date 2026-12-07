@@ -1,0 +1,23 @@
+---
+interface Props {
+  format?: 'leaderboard' | 'rectangle';
+  note?: string;
+}
+
+const {
+  format = 'leaderboard',
+  note = 'Ad space reserved. No advertising script is loaded in this prototype.'
+} = Astro.props;
+---
+
+<aside
+  class:list={['ad-slot', `ad-slot--${format}`]}
+  aria-label="Advertisement"
+  data-pagefind-ignore
+>
+  <span class="ad-slot__label">Advertisement</span>
+  <div class="ad-slot__space">
+    <span>Responsive ad placement</span>
+    <small>{note}</small>
+  </div>
+</aside>

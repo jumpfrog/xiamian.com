@@ -1,0 +1,338 @@
+---
+import type { Dish } from '../../data/types';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RestaurantCard from '../../components/RestaurantCard.astro';
+import RecipeBox from '../../components/RecipeBox.astro';
+import FaqList from '../../components/FaqList.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ImageCredit from '../../components/ImageCredit.astro';
+import { dishes } from '../../data/dishes';
+import { getCity } from '../../data/cities';
+import { getProvince } from '../../data/provinces';
+import { restaurantsForDish } from '../../data/restaurants';
+import { formatDate } from '../../lib/format';
+import {
+  breadcrumbSchema,
+  dishArticleSchema,
+  faqSchema,
+  itemListSchema,
+  recipeSchema,
+  type SchemaNode
+} from '../../lib/schema';
+import { imageDimensions, imageSrcSet } from '../../lib/images';
+
+interface Props {
+  dish: Dish;
+}
+
+export function getStaticPaths() {
+  return dishes.map((dish) => ({
+    params: { slug: dish.slug },
+    props: { dish }
+  }));
+}
+
+const { dish } = Astro.props;
+const city = getCity(dish.originCity);
+const province = getProvince(dish.originProvince);
+if (!city || !province) {
+  throw new Error(`Missing origin for ${dish.slug}`);
+}
+
+const path = `/dishes/${dish.slug}/`;
+const restaurants = restaurantsForDish(dish.slug);
+const relatedDishes = dishes
+  .filter(
+    (item) =>
+      item.slug !== dish.slug &&
+      (item.originCity === dish.originCity || item.originProvince === dish.originProvince)
+  )
+  .slice(0, 3);
+const substitutions =
+  dish.recipe?.ingredients.filter((ingredient) => ingredient.substitution) ?? [];
+const homeFriendly =
+  dishes.find(
+    (item) => item.recipe && item.originProvince === dish.originProvince && item.slug !== dish.slug
+  ) ?? dishes.find((item) => item.recipe);
+
+const restaurantOnlyReasons: Record<string, string> = {
+  'zhong-dumplings':
+    'The wrappers and sweet-soy dressing reward practice, and the delicate balance is easier to understand in a specialist shop than from a first attempt at home.',
+  'fuqi-feipian':
+    'The dish depends on precise cooking and cooling of beef and offal, then thin slicing and a multi-part chili dressing. It is a restaurant craft.',
+  roujiamo:
+    'The bread needs a specific flaky texture and the pork is built on a long-simmered master stock. Home versions rarely reproduce both at once.',
+  liangpi:
+    'Good liangpi depends on starch preparation, steaming and a springy cold-noodle texture. The workflow is longer than it looks.',
+  'yangrou-paomo':
+    'The center of the dish is a long, milky lamb broth and carefully torn bread. It is better eaten in a shop that makes the broth every day.',
+  'har-gow':
+    'A translucent wheat-starch wrapper and fine pleats take professional practice. The filling is simple; the technique is not.',
+  'siu-mai':
+    'The open wrapper and springy pork-shrimp filling depend on steady steaming and a practiced hand. Order a few baskets instead.',
+  'roast-goose':
+    'Cantonese roast goose needs air-drying, a hanging oven and a whole bird. It is a specialist restaurant dish, not a weeknight project.',
+  'char-siu':
+    'The lacquered edge comes from a hot hanging roast and a carefully balanced marinade. Home ovens can approximate it, but rarely with the same texture.'
+};
+const restaurantOnlyReason =
+  restaurantOnlyReasons[dish.slug] ??
+  'This dish depends on specialist technique or equipment that is difficult to reproduce consistently in a home kitchen.';
+const dishForm = dish.type.toLowerCase().replace(/s$/, '');
+const heroSize = imageDimensions(dish.heroImage);
+
+const schema: SchemaNode[] = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Provinces', path: '/provinces/' },
+    { name: province.name, path: `/provinces/${province.slug}/` },
+    { name: city.name, path: `/provinces/${province.slug}/${city.slug}/` },
+    { name: dish.name, path }
+  ]),
+  dishArticleSchema(dish, path),
+  itemListSchema(
+    `Places to try ${dish.name}`,
+    restaurants.map((restaurant) => ({
+      name: restaurant.name,
+      path: `/restaurants/${restaurant.slug}/`
+    }))
+  ),
+  faqSchema(dish.faq)
+];
+const recipeStructuredData = recipeSchema(dish, path);
+if (recipeStructuredData) {
+  schema.push(recipeStructuredData);
+}
+
+const title = dish.recipe
+  ? `${dish.name} (${dish.nameZh}): Recipe & Where to Eat`
+  : `${dish.name} (${dish.nameZh}): What It Is & Where to Eat`;
+---
+
+<BaseLayout
+  title={title}
+  description={dish.intro[0].slice(0, 158)}
+  image={dish.heroImage}
+  imageAlt={dish.heroAlt}
+  type="article"
+  pagefindType="Dish"
+  preloadImage={dish.heroImage}
+  schema={schema}
+>
+  <section class="container page-hero">
+    <Breadcrumbs
+      items={[
+        { label: 'Provinces', href: '/provinces/' },
+        { label: province.name, href: `/provinces/${province.slug}/` },
+        { label: city.name, href: `/provinces/${province.slug}/${city.slug}/` },
+        { label: dish.name }
+      ]}
+    />
+    <div class="page-hero__grid">
+      <div class="page-hero__copy">
+        <p class="eyebrow">{province.name} · {city.name} · {dish.type}</p>
+        <h1>{dish.name} <span class="chinese">{dish.nameZh}</span></h1>
+        <p class="page-hero__lede">
+          {dish.pinyin}{dish.literal ? ` · “${dish.literal}”` : ''}. A {dishForm} dish from
+          {' '}{city.name}. Flavor notes: {dish.flavor.join(', ').toLowerCase()}.
+        </p>
+        <div class="page-hero__meta">
+          <span class="tag">{dish.spiceLevel === 0 ? 'Not spicy' : `Spice ${dish.spiceLevel}/5`}</span>
+          <span class="tag">{dish.recipe ? 'Home recipe available' : 'Restaurant-only dish'}</span>
+          <span class="tag">{dish.dataStatus === 'seed' ? 'Seed content' : 'Verified'}</span>
+        </div>
+        <div class="hero-aside">
+          <span class="hero-aside__item">
+            Updated {formatDate(dish.updatedAt)} · Chinese name and pinyin included for ordering.
+          </span>
+          <span class="hero-aside__item">
+            Allergens listed on the page are guidance, not a guarantee from any restaurant.
+          </span>
+        </div>
+      </div>
+      <div>
+        <div class="page-hero__media dish-hero__media">
+          <img
+            src={dish.heroImage}
+            alt={dish.heroAlt}
+            width={heroSize.width}
+            height={heroSize.height}
+            srcset={imageSrcSet(dish.heroImage)}
+            sizes="(max-width: 760px) calc(100vw - 28px), 40vw"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <span class="page-hero__caption">{dish.nameZh} · {city.name}, {province.name}</span>
+        </div>
+        <ImageCredit file={dish.heroCreditFile} />
+      </div>
+    </div>
+
+    <dl class="quick-facts">
+      <div class="quick-facts__item">
+        <dt>Origin</dt>
+        <dd>{city.name}, {province.name}</dd>
+      </div>
+      <div class="quick-facts__item">
+        <dt>Type</dt>
+        <dd>{dish.type}</dd>
+      </div>
+      <div class="quick-facts__item">
+        <dt>Flavor</dt>
+        <dd>{dish.flavor.join(', ')}</dd>
+      </div>
+      <div class="quick-facts__item">
+        <dt>Heat</dt>
+        <dd>{dish.spiceLevel === 0 ? 'Mild' : `${dish.spiceLevel} / 5`}</dd>
+      </div>
+      <div class="quick-facts__item">
+        <dt>At home</dt>
+        <dd>{dish.recipe ? 'Draft recipe included' : 'Restaurant-only'}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="detail-body">
+        <article class="detail-main">
+          <section class="content-section" id="about">
+            <p class="eyebrow">What is it?</p>
+            <h2>{dish.name}, without the menu guessing.</h2>
+            {dish.intro.map((paragraph) => <p class="copy copy--large">{paragraph}</p>)}
+            <h3>Where the dish comes from</h3>
+            {dish.story.map((paragraph) => <p class="copy">{paragraph}</p>)}
+            <div class="tag-row" style="margin-top: 0.8rem;">
+              {dish.dietary.map((item) => <span class="tag">{item}</span>)}
+            </div>
+            <div class="callout callout--info" style="margin-top: 1.2rem;">
+              <p><strong>Allergens to ask about:</strong> {dish.allergens.join(', ')}. Restaurant recipes vary; confirm with the kitchen for a serious allergy.</p>
+            </div>
+          </section>
+
+          <AdSlot />
+
+          <section class="content-section" id="where-to-eat">
+            <p class="eyebrow">Where to eat</p>
+            <h2>Places associated with {dish.name}.</h2>
+            <p class="copy">
+              These prototype listings point to restaurants whose menus or reputations are linked
+              to the dish. None has yet passed an on-the-ground verification.
+            </p>
+            {restaurants.length > 0 ? (
+              <div class="grid grid--2 restaurant-grid">
+                {restaurants.map((restaurant) => <RestaurantCard restaurant={restaurant} />)}
+              </div>
+            ) : (
+              <div class="filter-empty">
+                <h3>No restaurant note for this dish yet.</h3>
+                <p>Use the city guide to browse the current prototype shortlist.</p>
+                <a class="btn btn--secondary btn--small" href={`/provinces/${province.slug}/${city.slug}/#where-to-eat`}>
+                  Open the {city.name} guide
+                </a>
+              </div>
+            )}
+          </section>
+
+          <section class="content-section" id="recipe-or-ordering">
+            {dish.recipe ? (
+              <RecipeBox dish={dish} recipe={dish.recipe} />
+            ) : (
+              <div class="recipe-only">
+                <p class="eyebrow">Restaurant-only dish</p>
+                <h2>Why we do not have a home recipe yet.</h2>
+                <p>{restaurantOnlyReason}</p>
+                <p>
+                  The better first step is to eat it in {city.name} and learn the target texture.
+                  When a tested home method is ready, this page will add it.
+                </p>
+                {homeFriendly && (
+                  <a class="btn btn--secondary btn--small" href={`/dishes/${homeFriendly.slug}/#recipe`}>
+                    Try {homeFriendly.name} at home instead
+                  </a>
+                )}
+              </div>
+            )}
+          </section>
+
+          <AdSlot />
+
+          <section class="content-section" id="variations">
+            <p class="eyebrow">Regional variations</p>
+            <h2>The same idea, different kitchens.</h2>
+            <div class="variation-list">
+              {dish.variations.map((variation) => (
+                <div class="variation-list__item">
+                  <h3>{variation.region}</h3>
+                  <p>{variation.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {substitutions.length > 0 && (
+            <section class="content-section" id="substitutions">
+              <p class="eyebrow">Ingredient substitutions</p>
+              <h2>If your pantry looks different.</h2>
+              <div class="variation-list">
+                {substitutions.map((ingredient) => (
+                  <div class="variation-list__item">
+                    <h3>{ingredient.item}</h3>
+                    <p>{ingredient.substitution}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section class="content-section" id="faq">
+            <p class="eyebrow">Good questions</p>
+            <h2>{dish.name} FAQ</h2>
+            <FaqList items={dish.faq} openFirst />
+          </section>
+
+          <section class="content-section">
+            <div class="overview-layout">
+              <div>
+                <p class="eyebrow">Keep exploring</p>
+                <h2>Related dishes from {city.name}.</h2>
+                <div class="grid grid--2">
+                  {relatedDishes.map((item) => (
+                    <a class="related-link" href={`/dishes/${item.slug}/`}>
+                      <div>
+                        <strong>{item.name}</strong>
+                        <span>{item.nameZh} · {item.type}</span>
+                      </div>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <aside class="summary-card summary-card--accent">
+                <h3>Something not right?</h3>
+                <p>Recipe quantities, restaurant details and translations can all drift. Send the page URL and the correction.</p>
+                <a class="btn btn--secondary btn--small" href={`/corrections/?page=${encodeURIComponent(path)}`}>
+                  Report an issue
+                </a>
+              </aside>
+            </div>
+          </section>
+        </article>
+
+        <aside class="detail-aside">
+          <div class="aside-jump">
+            <p>On this page</p>
+            <a href="#about">What is {dish.name}?</a>
+            <a href="#where-to-eat">Where to eat</a>
+            <a href="#recipe-or-ordering">{dish.recipe ? 'Recipe' : 'Why no recipe'}</a>
+            {dish.recipe?.videos?.length ? <a href="#video-guides">Video guides</a> : null}
+            <a href="#variations">Regional variations</a>
+            {substitutions.length > 0 && <a href="#substitutions">Substitutions</a>}
+            <a href="#faq">FAQ</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

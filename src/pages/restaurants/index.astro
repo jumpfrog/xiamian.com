@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RestaurantCard from '../../components/RestaurantCard.astro';
+import { restaurants } from '../../data/restaurants';
+import { cities } from '../../data/cities';
+import { getProvince } from '../../data/provinces';
+import { getDish } from '../../data/dishes';
+import { itemListSchema } from '../../lib/schema';
+
+const publishedCities = cities.filter((city) =>
+  restaurants.some((restaurant) => restaurant.citySlug === city.slug)
+);
+const schema = itemListSchema(
+  'Restaurant notes in Xiamian',
+  restaurants.map((restaurant) => ({
+    name: restaurant.name,
+    path: `/restaurants/${restaurant.slug}/`
+  }))
+);
+---
+
+<BaseLayout
+  title="Restaurant Notes by City — Prototype Edition"
+  description="Browse Xiamian’s prototype restaurant notes by city, with likely must-order dishes and a clear review status for every listing."
+  image="/images/roast-goose.jpg"
+  imageAlt="Cantonese roast goose served on a plate"
+  pagefindType="Guide"
+  schema={schema}
+>
+  <section class="container page-hero page-hero--compact">
+    <Breadcrumbs items={[{ label: 'Restaurants' }]} />
+    <div class="page-hero__grid">
+      <div class="page-hero__copy">
+        <p class="eyebrow">Restaurant notes</p>
+        <h1>Places to investigate, one dish at a time.</h1>
+        <p class="page-hero__lede">
+          This is the restaurant layer of the prototype. Names and likely must-order dishes are
+          filled in, but addresses, hours, prices and current quality are deliberately marked as
+          unverified.
+        </p>
+        <div class="page-hero__meta">
+          <span class="tag">{restaurants.length} seed listings</span>
+          <span class="tag">{publishedCities.length} cities</span>
+          <span class="tag">No paid ranking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="prototype-note">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 8v5m0 3.5v.5M10.2 3.9 2.5 17.2A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.8L13.8 3.9a2 2 0 0 0-3.6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <p>
+          <strong>Prototype status:</strong> every listing is seed data and marked “Needs review”.
+          Do not treat the addresses, hours or recommendations as live travel advice. Restaurant
+          pages do not display advertising while information remains unverified.
+        </p>
+      </div>
+
+      <div class="chip-row" style="margin-top: 1.3rem;">
+        {publishedCities.map((city) => (
+          <a class="chip" href={`#${city.slug}`}>{city.name} <span aria-hidden="true">↓</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container stack-lg" style="display: grid; gap: 3rem;">
+      {publishedCities.map((city) => {
+        const cityRestaurants = restaurants.filter(
+          (restaurant) => restaurant.citySlug === city.slug
+        );
+        const firstDish = getDish(city.topDishSlugs[0]);
+        const province = getProvince(city.provinceSlug);
+        return (
+          <section id={city.slug}>
+            <div class="section-heading">
+              <div class="section-heading__copy">
+                <p class="eyebrow">{city.nameZh} · {province?.name ?? city.provinceSlug}</p>
+                <h2>{city.name} restaurant notes</h2>
+                <p>
+                  Prototype entries for {cityRestaurants.length} places
+                  {firstDish ? `, starting with ${firstDish.name} and moving through the local table` : ''}.
+                </p>
+              </div>
+              <a class="text-link" href={`/provinces/${city.provinceSlug}/${city.slug}/#where-to-eat`}>
+                City guide <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="grid grid--2">
+              {cityRestaurants.map((restaurant) => <RestaurantCard restaurant={restaurant} />)}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="overview-layout">
+        <div>
+          <p class="eyebrow">Editorial standard</p>
+          <h2>What turns a note into a recommendation?</h2>
+          <div class="practical-list">
+            <li>An address and current opening hours checked directly with the restaurant or a reliable recent source.</li>
+            <li>At least one dish ordered and evaluated against the regional reference point.</li>
+            <li>English-menu, payment and queue information verified by an editor.</li>
+            <li>A review date added to the page, with changes logged when the listing is refreshed.</li>
+          </div>
+        </div>
+        <aside class="summary-card summary-card--dark">
+          <h3>No paid placement.</h3>
+          <p>Restaurant inclusion and order are editorial. Payments, sponsorships and affiliate deals do not influence this guide.</p>
+          <a class="text-link text-link--light" href="/about/#how-we-make-money">Editorial policy <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
