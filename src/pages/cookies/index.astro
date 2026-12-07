@@ -26,8 +26,10 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
       <article class="prose">
         <h2>Current status</h2>
         <p>
-          The Xiamian prototype does not load advertising scripts, first-party analytics, embedded
-          videos or third-party maps on page load. Search runs locally from a static index.
+          Xiamian loads Google AdSense on indexable editorial pages. It does not load first-party
+          analytics, embedded videos or third-party maps on page load. Search runs locally from a
+          static index. Advertising is not loaded on legal pages, search, 404 pages or unverified
+          restaurant pages.
         </p>
 
         <h2>Strictly necessary technology</h2>
@@ -43,19 +45,20 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
           </thead>
           <tbody>
             <tr><td>Cloudflare</td><td>Security and bot management at the network edge</td><td>May be set when deployed</td></tr>
-            <tr><td>Xiamian</td><td>No account or preference cookies in the prototype</td><td>Not active</td></tr>
+            <tr><td>Xiamian</td><td>No account or preference cookies</td><td>Not active</td></tr>
+            <tr><td>Google AdSense</td><td>Advertising delivery, measurement and frequency limiting</td><td>Active on eligible content pages</td></tr>
           </tbody>
         </table>
 
         <h2>Advertising technology</h2>
         <p>
-          Google AdSense is the planned advertising provider. When enabled, Google and its partners
+          Google AdSense is the advertising provider. Google and its partners
           may use cookies or similar identifiers to serve and measure ads, limit repetition and
           personalise advertising where permitted. The exact cookies depend on the ad products
           used, your region and your consent choices.
         </p>
         <p>
-          Before advertising is enabled in the EEA, UK or Switzerland, a Google-certified consent
+          Before personalised advertising is served in the EEA, UK or Switzerland, a Google-certified consent
           management platform will collect choices before non-essential advertising technology is
           used. A visible way to change consent will be provided.
         </p>

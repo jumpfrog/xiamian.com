@@ -8,7 +8,7 @@ listings marked for review.
 
 - Astro 7 static output
 - Pagefind static search index
-- Cloudflare Pages compatible static files
+- Cloudflare Workers static assets compatible output
 - No database, login, server functions or runtime API
 
 ## Run locally
@@ -29,20 +29,21 @@ npm run preview
 Pagefind is generated during `npm run build`. Full-site search does not work in plain
 `npm run dev`; the search page shows a development notice and curated browse links.
 
-## Cloudflare R2 + Pages
+## Cloudflare Workers + R2
 
 - Main site: `https://xiamian.com`
 - Image origin: `https://img.xiamian.com`
 - R2 bucket: `xiamian-images`
-- Build command: `npm run build:pages`
+- Deploy command: `npm run build:pages` then `npx wrangler deploy`
 - Build output directory: `dist`
 - Node version: 22 or newer (see `.nvmrc`)
 
-HTML, search assets and metadata deploy to Cloudflare Pages. Photographs deploy separately to
-R2 under the same `/images/...` paths used by the source. `npm run build:pages` removes
-`dist/images` and fails if any HTML still points at local image files.
+HTML, search assets and metadata deploy to the `xiamian-com` Worker. Photographs deploy
+separately to R2 under the same `/images/...` paths used by the source.
+`npm run build:pages` removes `dist/images` and fails if any HTML still points at local
+image files.
 
-For the bucket, custom domain, upload and Pages setup, see
+For the bucket, custom domain, upload and Worker setup, see
 [`docs/cloudflare-deploy.md`](docs/cloudflare-deploy.md).
 
 Local preview remains self-contained:
@@ -63,7 +64,10 @@ domain to be live.
 - Recipe videos are external references to YouTube/Bilibili, not self-hosted media. A
   click-to-load player is ready for specific video IDs; prototype entries link to search
   results so no unverified video or creator is presented as an editorial pick.
-- `ads.txt` is intentionally absent until a real AdSense publisher ID is available.
+- Google AdSense publisher ID `ca-pub-9830503460778652` is configured in
+  `src/data/site.ts`; `public/ads.txt` contains the matching authorised-seller record.
+- Auto ads load only in production on eligible editorial pages. Add a Google-certified CMP
+  in AdSense before serving personalised ads in the EEA, UK or Switzerland.
 - Legal and utility pages use `noindex, follow`.
 
 ## Key data files
@@ -78,7 +82,7 @@ domain to be live.
 
 1. Replace seed restaurant records with verified details and review dates.
 2. Kitchen-test recipes and update testing fields.
-3. Configure the AdSense publisher ID, `ads.txt`, consent management and final ad slots.
+3. Configure consent management and, if using manual units, set `PUBLIC_ADSENSE_SLOT`.
 4. Review privacy, cookie and terms pages against the live hosting and advertising setup.
 5. Run a mobile Lighthouse/CWV pass and replace representative images with verified venue or
    editorial photography where required.

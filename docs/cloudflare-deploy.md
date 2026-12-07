@@ -1,14 +1,14 @@
-# Cloudflare Pages + R2 deployment
+# Cloudflare Workers + R2 deployment
 
 ## Architecture
 
 - Production page origin: `https://xiamian.com`
 - Production image origin: `https://img.xiamian.com`
-- Cloudflare Pages: HTML, sitemap, page metadata and Pagefind search assets
+- Cloudflare Worker `xiamian-com` (Workers Static Assets): HTML, sitemap, page metadata and Pagefind search assets
 - Cloudflare R2: original JPEGs and responsive WebP images
 - R2 object prefix: `images/`
 
-The page build never serves images from Pages. Astro keeps logical paths such as
+The page build never serves images from the Worker. Astro keeps logical paths such as
 `/images/dan-dan.jpg` and `/images/optimized/dan-dan-960.webp`. During a Pages build,
 `PUBLIC_IMAGE_BASE_URL` maps those paths to the R2 custom domain.
 
@@ -81,27 +81,34 @@ curl.exe -I https://img.xiamian.com/images/dan-dan.jpg
 curl.exe -I https://img.xiamian.com/images/optimized/dan-dan-960.webp
 ```
 
-## 3. Configure Cloudflare Pages
+## 3. Deploy the static site
 
-Connect the GitHub repository `jumpfrog/xiamian.com` to Cloudflare Pages.
+The site is served by the existing Worker `xiamian-com`, not by Cloudflare Pages.
+`wrangler.jsonc` in the repository root pins the deployment:
 
-Build settings:
-
-```text
-Framework preset: Astro
-Build command:    npm run build:pages
-Output directory: dist
-Node version:     22
+```jsonc
+{
+  "name": "xiamian-com",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "xiamian.com", "custom_domain": true }
+  ]
+}
 ```
 
-Environment variable:
+Deploy from the repository root:
 
-```text
-PUBLIC_IMAGE_BASE_URL=https://img.xiamian.com
+```powershell
+npm run build:pages
+npx wrangler deploy
 ```
 
-The build script already defaults to that URL, but setting the variable in Pages makes the
-deployment explicit and lets the image host change without editing source files.
+`PUBLIC_IMAGE_BASE_URL` defaults to `https://img.xiamian.com` in the build script. Set it
+only when the image host changes.
 
 `npm run build:pages` performs these checks:
 
@@ -112,21 +119,22 @@ deployment explicit and lets the image host change without editing source files.
 - Fails if local `/images/` paths remain in HTML.
 - Fails if no R2 image URLs are present.
 
-## 4. Attach the main domain
+## 4. Main domain
 
 Use `https://xiamian.com` as the canonical production origin. The Astro `site` setting,
 canonical tags, Open Graph URLs, sitemap and robots file already use that origin.
 
-Attach `xiamian.com` to the Pages project in **Custom domains**. If `www.xiamian.com` is
-also enabled, add a Cloudflare Redirect Rule that sends it to the apex domain:
+The Worker custom domain `xiamian.com -> xiamian-com` is declared in `wrangler.jsonc`, so
+each deploy reasserts it. If `www.xiamian.com` is also enabled, add a Cloudflare Redirect
+Rule that sends it to the apex domain:
 
 ```text
 https://www.xiamian.com/* -> https://xiamian.com/:splat
 Status: 301
 ```
 
-Do not implement the cross-domain canonical redirect with Pages `_redirects`; use a
-Cloudflare Redirect Rule or Bulk Redirect.
+Do not implement the cross-domain canonical redirect with `_redirects`; workers static
+assets do not apply that file. Use a Cloudflare Redirect Rule or Bulk Redirect.
 
 ## 5. Local preview
 
@@ -138,7 +146,7 @@ npm run build
 npm run preview
 ```
 
-The Pages build points at `https://img.xiamian.com`, so it needs R2 to be live before it
+The production build points at `https://img.xiamian.com`, so it needs R2 to be live before it
 can be previewed visually:
 
 ```powershell
@@ -155,6 +163,7 @@ npm run images
 npm run images:upload
 ```
 
-Then commit the source data and changed source images, and let Pages rebuild from Git.
-The upload script skips untouched R2 objects by key. Use `--overwrite` only when replacing
-an existing image at the same URL.
+Then commit the source data and changed source images, run `npm run build:pages` and
+`npx wrangler deploy`. Pushing to GitHub does not deploy by itself unless Workers Builds
+is connected to the repository. The upload script skips untouched R2 objects by key. Use
+`--overwrite` only when replacing an existing image at the same URL.

@@ -22,6 +22,7 @@ interface Props {
   pagefindType?: 'Province' | 'City' | 'Dish' | 'Restaurant' | 'Guide';
   preloadImage?: string;
   preloadImageSizes?: string;
+  allowAds?: boolean;
 }
 
 const {
@@ -34,12 +35,14 @@ const {
   schema,
   pagefindType,
   preloadImage,
-  preloadImageSizes = '(max-width: 760px) calc(100vw - 28px), 40vw'
+  preloadImageSizes = '(max-width: 760px) calc(100vw - 28px), 40vw',
+  allowAds = true
 } = Astro.props;
 
 const documentTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
 const socialImageUrl = absoluteUrl(imageUrl(image));
+const loadAdsense = import.meta.env.PROD && allowAds && !noindex;
 const pageSchema = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const graph = [organizationSchema(), websiteSchema(), ...pageSchema];
 const jsonLd = JSON.stringify({
@@ -78,6 +81,18 @@ const jsonLd = JSON.stringify({
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
+
+    {import.meta.env.PROD && (
+      <meta name="google-adsense-account" content={site.adsenseClient} />
+    )}
+    {loadAdsense && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`}
+        crossorigin="anonymous"
+        is:inline
+      ></script>
+    )}
 
     {preloadImage && (
       <link
