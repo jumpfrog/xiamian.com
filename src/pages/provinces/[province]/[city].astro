@@ -18,7 +18,7 @@ import {
   faqSchema,
   itemListSchema
 } from '../../../lib/schema';
-import { imageDimensions, imageSrcSet } from '../../../lib/images';
+import { imageDimensions, imageSrcSet, imageUrl } from '../../../lib/images';
 
 interface Props {
   city: City;
@@ -117,7 +117,7 @@ const schema = [
       <div>
         <div class="page-hero__media">
           <img
-            src={city.heroImage}
+            src={imageUrl(city.heroImage)}
             alt={city.heroAlt}
             width={heroSize.width}
             height={heroSize.height}

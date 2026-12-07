@@ -14,7 +14,7 @@ import {
   restaurantSchema,
   type SchemaNode
 } from '../../lib/schema';
-import { imageDimensions, imageSrcSet, optimizedImage } from '../../lib/images';
+import { imageDimensions, imageSrcSet, imageUrl, optimizedImage } from '../../lib/images';
 
 interface Props {
   restaurant: Restaurant;
@@ -96,7 +96,7 @@ const schema: SchemaNode[] = [
       <div>
         <div class="page-hero__media restaurant-hero__media">
           <img
-            src={restaurant.image}
+            src={imageUrl(restaurant.image)}
             alt={restaurant.imageAlt}
             width={heroSize.width}
             height={heroSize.height}

@@ -19,7 +19,7 @@ import {
   itemListSchema,
   provinceArticleSchema
 } from '../../../lib/schema';
-import { imageDimensions, imageSrcSet } from '../../../lib/images';
+import { imageDimensions, imageSrcSet, imageUrl } from '../../../lib/images';
 
 interface Props {
   province: Province;
@@ -101,7 +101,7 @@ const schema = [
         <div>
           <div class="page-hero__media">
             <img
-              src={province.heroImage}
+              src={imageUrl(province.heroImage)}
               alt={province.heroAlt}
               width={heroSize.width}
               height={heroSize.height}

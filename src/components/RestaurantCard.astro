@@ -2,7 +2,7 @@
 import { getCity } from '../data/cities';
 import type { Restaurant } from '../data/types';
 import { getDish } from '../data/dishes';
-import { imageDimensions, imageSrcSet } from '../lib/images';
+import { imageDimensions, imageSrcSet, imageUrl } from '../lib/images';
 import { formatDate } from '../lib/format';
 
 interface Props {
@@ -20,7 +20,7 @@ const mustOrder = restaurant.mustOrderSlugs.map(getDish).filter((dish) => dish !
 <article class:list={['restaurant-card', { 'restaurant-card--horizontal': layout === 'horizontal' }]}>
   <a class="restaurant-card__media" href={`/restaurants/${restaurant.slug}/`} tabindex="-1" aria-hidden="true">
     <img
-      src={restaurant.image}
+      src={imageUrl(restaurant.image)}
       alt=""
       width={size.width}
       height={size.height}

@@ -9,8 +9,10 @@
   "scripts": {
     "dev": "npm run images && astro dev",
     "images": "node scripts/generate-images.mjs",
+    "images:upload": "node scripts/upload-r2-images.mjs",
     "prebuild": "npm run images",
     "build": "astro build && pagefind --site dist",
+    "build:pages": "node scripts/build-pages.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

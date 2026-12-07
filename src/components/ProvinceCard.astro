@@ -1,7 +1,7 @@
 ---
 import type { Province } from '../data/types';
 import { getDish } from '../data/dishes';
-import { imageDimensions, imageSrcSet } from '../lib/images';
+import { imageDimensions, imageSrcSet, imageUrl } from '../lib/images';
 
 interface Props {
   province: Province;
@@ -19,7 +19,7 @@ const signatureDishes = province.signatureDishSlugs
 <a class="province-card" href={`/provinces/${province.slug}/`} data-region={province.region}>
   <div class="province-card__media">
     <img
-      src={province.heroImage}
+      src={imageUrl(province.heroImage)}
       alt={province.heroAlt}
       width={size.width}
       height={size.height}

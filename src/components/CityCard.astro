@@ -1,7 +1,7 @@
 ---
 import type { City } from '../data/types';
 import { getDish } from '../data/dishes';
-import { imageDimensions, imageSrcSet } from '../lib/images';
+import { imageDimensions, imageSrcSet, imageUrl } from '../lib/images';
 
 interface Props {
   city: City;
@@ -16,7 +16,7 @@ const dishes = city.topDishSlugs.slice(0, 3).map(getDish).filter((dish) => dish 
 <a class="city-card" href={`/provinces/${city.provinceSlug}/${city.slug}/`}>
   <div class="city-card__media">
     <img
-      src={city.heroImage}
+      src={imageUrl(city.heroImage)}
       alt={city.heroAlt}
       width={size.width}
       height={size.height}

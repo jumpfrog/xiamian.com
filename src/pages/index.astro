@@ -11,7 +11,7 @@ import { cities } from '../data/cities';
 import { dishes, getDish } from '../data/dishes';
 import { getRestaurant } from '../data/restaurants';
 import { itemListSchema } from '../lib/schema';
-import { imageSrcSet } from '../lib/images';
+import { imageSrcSet, imageUrl } from '../lib/images';
 
 const featuredSlugs = [
   'dan-dan-noodles',
@@ -69,7 +69,7 @@ const schema = itemListSchema(
     <div class="home-hero__media">
       <div class="hero-photo">
         <img
-          src="/images/dan-dan.jpg"
+          src={imageUrl('/images/dan-dan.jpg')}
           alt="A bowl of dan dan noodles with chili oil and sesame"
           width="1920"
           height="864"

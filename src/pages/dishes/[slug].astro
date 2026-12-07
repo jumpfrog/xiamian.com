@@ -20,7 +20,7 @@ import {
   recipeSchema,
   type SchemaNode
 } from '../../lib/schema';
-import { imageDimensions, imageSrcSet } from '../../lib/images';
+import { imageDimensions, imageSrcSet, imageUrl } from '../../lib/images';
 
 interface Props {
   dish: Dish;
@@ -154,7 +154,7 @@ const title = dish.recipe
       <div>
         <div class="page-hero__media dish-hero__media">
           <img
-            src={dish.heroImage}
+            src={imageUrl(dish.heroImage)}
             alt={dish.heroAlt}
             width={heroSize.width}
             height={heroSize.height}

@@ -2,11 +2,16 @@ import { getCity } from '../data/cities';
 import type { Dish, FaqItem, Province, Restaurant } from '../data/types';
 import { getProvince } from '../data/provinces';
 import { site } from '../data/site';
+import { imageUrl } from './images';
 
 export type SchemaNode = Record<string, unknown>;
 
 export function absoluteUrl(path: string): string {
   return new URL(path, site.url).href;
+}
+
+function absoluteImageUrl(path: string): string {
+  return absoluteUrl(imageUrl(path));
 }
 
 export function breadcrumbSchema(items: { name: string; path?: string }[]): SchemaNode {
@@ -89,7 +94,7 @@ export function provinceArticleSchema(province: Province, path: string): SchemaN
     '@type': 'Article',
     headline: `${province.name} Food Guide`,
     description: province.intro[0],
-    image: absoluteUrl(province.heroImage),
+    image: absoluteImageUrl(province.heroImage),
     dateModified: province.lastReviewed,
     inLanguage: 'en',
     mainEntityOfPage: absoluteUrl(path),
@@ -132,7 +137,7 @@ export function dishArticleSchema(dish: Dish, path: string): SchemaNode {
     '@type': 'Article',
     headline: `${dish.name} (${dish.nameZh})`,
     description: dish.intro[0],
-    image: absoluteUrl(dish.heroImage),
+    image: absoluteImageUrl(dish.heroImage),
     dateModified: dish.updatedAt,
     inLanguage: 'en',
     mainEntityOfPage: absoluteUrl(path),
@@ -156,7 +161,7 @@ export function recipeSchema(dish: Dish, path: string): SchemaNode | undefined {
     name: dish.name,
     alternateName: dish.nameZh,
     description: dish.intro[0],
-    image: [absoluteUrl(dish.heroImage)],
+    image: [absoluteImageUrl(dish.heroImage)],
     author: {
       '@id': `${site.url}/#organization`
     },
@@ -196,7 +201,7 @@ export function restaurantSchema(restaurant: Restaurant, path: string): SchemaNo
     name: restaurant.name,
     alternateName: restaurant.nameZh,
     url: absoluteUrl(path),
-    image: absoluteUrl(restaurant.image),
+    image: absoluteImageUrl(restaurant.image),
     description: restaurant.why,
     servesCuisine: restaurant.cuisine,
     priceRange: restaurant.priceRange,

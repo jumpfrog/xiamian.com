@@ -29,13 +29,31 @@ npm run preview
 Pagefind is generated during `npm run build`. Full-site search does not work in plain
 `npm run dev`; the search page shows a development notice and curated browse links.
 
-## Cloudflare Pages
+## Cloudflare R2 + Pages
 
-- Build command: `npm run build`
+- Main site: `https://xiamian.com`
+- Image origin: `https://img.xiamian.com`
+- R2 bucket: `xiamian-images`
+- Build command: `npm run build:pages`
 - Build output directory: `dist`
 - Node version: 22 or newer (see `.nvmrc`)
 
-Only static assets are deployed. `public/_headers` adds baseline security and cache headers.
+HTML, search assets and metadata deploy to Cloudflare Pages. Photographs deploy separately to
+R2 under the same `/images/...` paths used by the source. `npm run build:pages` removes
+`dist/images` and fails if any HTML still points at local image files.
+
+For the bucket, custom domain, upload and Pages setup, see
+[`docs/cloudflare-deploy.md`](docs/cloudflare-deploy.md).
+
+Local preview remains self-contained:
+
+```powershell
+npm run build
+npm run preview
+```
+
+Do not use `npm run build:pages` for an offline preview; that build expects the R2 image
+domain to be live.
 
 ## Content status
 

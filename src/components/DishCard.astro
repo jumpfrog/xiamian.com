@@ -1,6 +1,6 @@
 ---
 import type { Dish } from '../data/types';
-import { imageDimensions, imageSrcSet } from '../lib/images';
+import { imageDimensions, imageSrcSet, imageUrl } from '../lib/images';
 
 interface Props {
   dish: Dish;
@@ -16,7 +16,7 @@ const spiceLabel = dish.spiceLevel === 0 ? 'Mild' : `Spice ${dish.spiceLevel} of
 <a class="dish-card" href={`/dishes/${dish.slug}/`}>
   <div class="dish-card__media">
     <img
-      src={dish.heroImage}
+      src={imageUrl(dish.heroImage)}
       alt={dish.heroAlt}
       width={size.width}
       height={size.height}
