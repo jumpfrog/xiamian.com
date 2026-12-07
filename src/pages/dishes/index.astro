@@ -9,7 +9,7 @@ import { itemListSchema } from '../../lib/schema';
 
 const types = [...new Set(dishes.map((dish) => dish.type))].sort();
 const recipeDishes = dishes.filter((dish) => dish.recipe);
-const restaurantOnlyCount = dishes.length - recipeDishes.length;
+const noRecipeCount = dishes.length - recipeDishes.length;
 const schema = itemListSchema(
   'Chinese dishes in Xiamian',
   dishes.map((dish) => ({
@@ -40,7 +40,7 @@ const schema = itemListSchema(
         <div class="page-hero__meta">
           <span class="tag">{dishes.length} dishes</span>
           <span class="tag">{recipeDishes.length} home recipes</span>
-          <span class="tag">{restaurantOnlyCount} restaurant-only</span>
+          <span class="tag">{noRecipeCount} without tested recipes</span>
         </div>
       </div>
     </div>
@@ -76,7 +76,7 @@ const schema = itemListSchema(
             <select id="dish-recipe-filter" data-dish-recipe>
               <option value="all">All dishes</option>
               <option value="yes">Recipe available</option>
-              <option value="no">Restaurant-only dish</option>
+              <option value="no">No tested recipe</option>
             </select>
           </div>
         </div>

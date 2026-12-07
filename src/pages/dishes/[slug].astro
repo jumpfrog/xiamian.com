@@ -180,7 +180,7 @@ const title = dish.recipe
         </p>
         <div class="page-hero__meta">
           <span class="tag">{dish.spiceLevel === 0 ? 'Not spicy' : `Spice ${dish.spiceLevel}/5`}</span>
-          <span class="tag">{dish.recipe ? 'Home recipe available' : 'Restaurant-only dish'}</span>
+          <span class="tag">{dish.recipe ? 'Home recipe available' : 'No tested home recipe'}</span>
           <span class="tag">{dish.dataStatus === 'verified' ? 'Field-verified' : 'Editorial draft'}</span>
         </div>
         <div class="hero-aside">
@@ -229,7 +229,7 @@ const title = dish.recipe
       </div>
       <div class="quick-facts__item">
         <dt>At home</dt>
-        <dd>{dish.recipe ? 'Draft recipe included' : 'Restaurant-only'}</dd>
+        <dd>{dish.recipe ? 'Draft recipe included' : 'No tested recipe yet'}</dd>
       </div>
     </dl>
   </section>
@@ -281,7 +281,7 @@ const title = dish.recipe
               <RecipeBox dish={dish} recipe={dish.recipe} />
             ) : (
               <div class="recipe-only">
-                <p class="eyebrow">Restaurant-only dish</p>
+                <p class="eyebrow">No tested home recipe</p>
                 <h2>Why we do not have a home recipe yet.</h2>
                 <p data-audit>{restaurantOnlyReason}</p>
                 <p data-audit>
