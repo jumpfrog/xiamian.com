@@ -42,7 +42,9 @@ if (!province) {
 }
 
 const topDishes = city.topDishSlugs.map(getDish).filter((dish) => dish !== undefined);
-const mustEatCount = topDishes.length + city.mustEat.length;
+const topDishNames = new Set(topDishes.map((dish) => dish.nameZh));
+const mustEat = city.mustEat.filter((dish) => !topDishNames.has(dish.nameZh));
+const mustEatCount = topDishes.length + mustEat.length;
 const restaurants = restaurantsForCity(city.slug);
 const recipes = topDishes.filter((dish) => dish.recipe);
 const neighborhoods = [...new Set(restaurants.map((restaurant) => restaurant.neighborhood))];
@@ -181,7 +183,7 @@ const schema = [
       />
       <div class="grid grid--3">
         {topDishes.map((dish) => <DishCard dish={dish} />)}
-        {city.mustEat.map((dish) => (
+        {mustEat.map((dish) => (
           <article class="dish-card dish-card--text">
             <div class="dish-card__body">
               <p class="eyebrow">Must eat</p>

@@ -39,7 +39,11 @@ const provinceDishes = dishesForProvince(province.slug);
 const signatureDishes = province.signatureDishSlugs
   .map(getDish)
   .filter((dish) => dish !== undefined);
-const signatureCount = signatureDishes.length + province.dishHighlights.length;
+const signatureNames = new Set(signatureDishes.map((dish) => dish.nameZh));
+const dishHighlights = province.dishHighlights.filter(
+  (dish) => !signatureNames.has(dish.nameZh)
+);
+const signatureCount = signatureDishes.length + dishHighlights.length;
 const recipes = provinceDishes.filter((dish) => dish.recipe);
 const otherProvinces = provinces
   .filter((item) => item.slug !== province.slug)
@@ -207,7 +211,7 @@ const schema = [
         />
         <div class="grid grid--3">
           {signatureDishes.map((dish) => <DishCard dish={dish} />)}
-          {province.dishHighlights.map((dish) => (
+          {dishHighlights.map((dish) => (
             <article class="dish-card dish-card--text">
               <div class="dish-card__body">
                 <p class="eyebrow">Signature dish</p>

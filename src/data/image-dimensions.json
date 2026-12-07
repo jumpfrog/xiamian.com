@@ -1,0 +1,374 @@
+{
+  "/images/anhui-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/beijing-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/beijing-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/biang-biang.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/braised-haggis.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/changchun-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/changsha-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/char-siu.jpg": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/chen-mapotofu.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/chengdu-hero.jpg": {
+    "width": 1685,
+    "height": 1124
+  },
+  "/images/chongqing-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/chongqing-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/dali-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/dan-dan.jpg": {
+    "width": 1920,
+    "height": 864
+  },
+  "/images/fujian-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/fuqi-feipian.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/fuzhou-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/gansu-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/guangdong-hero.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/guangxi-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/guangzhou-hero.jpg": {
+    "width": 1706,
+    "height": 1279
+  },
+  "/images/guilin-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/guiyang-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/guizhou-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/haikou-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hainan-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hangzhou-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/har-gow.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/harbin-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hebei-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hefei-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/heilongjiang-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/henan-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hohhot-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hong-kong-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hong-kong-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hubei-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/hunan-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/inner-mongolia-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/jiangsu-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/jiangxi-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/jilin-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/jinan-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/kaifeng-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/kunming-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/lanzhou-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/lhasa-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/liangpi.jpg": {
+    "width": 1920,
+    "height": 1920
+  },
+  "/images/liaoning-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/luoyang-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/macau-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/macau-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/mapo-tofu.jpg": {
+    "width": 1685,
+    "height": 1124
+  },
+  "/images/nanchang-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/nanjing-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/nanning-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/ningxia-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/qingdao-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/qinghai-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/quanzhou-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/roast-goose.jpg": {
+    "width": 1706,
+    "height": 1279
+  },
+  "/images/roujiamo.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/shaanxi-hero.jpg": {
+    "width": 1920,
+    "height": 2560
+  },
+  "/images/shandong-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/shanghai-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/shanghai-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/shanxi-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/shenyang-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/shijiazhuang-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/sichuan-hero.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/siu-mai.jpg": {
+    "width": 1200,
+    "height": 1600
+  },
+  "/images/suzhou-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/taipei-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/taiwan-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/taiyuan-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/tianjin-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/tianjin-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/tibet-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/urumqi-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/wonton-noodles.jpg": {
+    "width": 1920,
+    "height": 1282
+  },
+  "/images/wuhan-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/xiamen-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/xian-hero.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/xining-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/xinjiang-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/yangrou-paomo.jpg": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/yangzhou-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/yanji-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/yinchuan-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/yunnan-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/zhejiang-hero.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/zhengzhou-city.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "/images/zhong-dumplings.jpg": {
+    "width": 1280,
+    "height": 1280
+  }
+}

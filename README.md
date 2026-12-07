@@ -1,7 +1,7 @@
 # Xiamian
 
 `xiamian.com` is a static, English-language guide to Chinese food by province, city and dish.
-The current edition covers all 34 province-level regions, 43 city guides, 13 dishes, 4
+The current edition covers all 34 province-level regions, 44 city guides, 29 dishes, 4
 recipes and 12 restaurant notes whose verification status is stated on each page.
 
 ## Stack
@@ -30,7 +30,7 @@ npm run preview
 Pagefind is generated during `npm run build`. Full-site search does not work in plain
 `npm run dev`; the search page shows a development notice and curated browse links.
 `npm run audit:content` checks total content length and pairwise 5-gram similarity across
-province and city pages; `npm run build:pages` runs it automatically before deployment.
+province, city and dish pages; `npm run build:pages` runs it automatically before deployment.
 
 ## Cloudflare Workers + R2
 
@@ -44,7 +44,8 @@ province and city pages; `npm run build:pages` runs it automatically before depl
 HTML, search assets and metadata deploy to the `xiamian-com` Worker. Photographs deploy
 separately to R2 under the same `/images/...` paths used by the source.
 `npm run build:pages` removes `dist/images` and fails if any HTML still points at local
-image files.
+image files. `npm run images` generates responsive WebP variants and the
+`src/data/image-dimensions.json` size table used for layout stability.
 
 For the bucket, custom domain, upload and Worker setup, see
 [`docs/cloudflare-deploy.md`](docs/cloudflare-deploy.md).
@@ -72,6 +73,9 @@ domain to be live.
 - Auto ads load only in production on eligible editorial pages. Add a Google-certified CMP
   in AdSense before serving personalised ads in the EEA, UK or Switzerland.
 - Legal and utility pages use `noindex, follow`.
+- Regional photography is imported from Wikimedia Commons with the licence checked against
+  CC0, public domain, CC BY and CC BY-SA only. Attribution is stored in
+  `src/data/commons-credits.json` and shown on every page that uses a photo.
 
 ## Key data files
 
@@ -80,6 +84,14 @@ domain to be live.
 - `src/data/dishes.ts`
 - `src/data/restaurants.ts`
 - `src/data/image-credits.ts`
+- `src/data/commons-credits.json`
+- `src/data/regional-images.ts`
+- `src/data/dish-links.ts`
+- `src/data/image-dimensions.json`
+
+To add regional photos, update `scripts/commons-image-plan.json`, preview with
+`node scripts/import-commons-images.mjs --preview`, then apply with
+`node scripts/import-commons-images.mjs --apply` and run `npm run images`.
 
 ## Before launch
 

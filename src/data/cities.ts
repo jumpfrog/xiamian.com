@@ -1,6 +1,8 @@
 import type { City } from './types';
+import { cityHero } from './regional-images';
+import { cityTopDishSlugs } from './dish-links';
 
-export const cities: City[] = [
+const cityData: City[] = [
   {
     slug: 'beijing',
     provinceSlug: 'beijing',
@@ -1045,6 +1047,103 @@ export const cities: City[] = [
       }
     ],
     mapQuery: 'Changchun, Jilin, China',
+    lastVerified: null,
+    dataStatus: 'editorial'
+  },
+  {
+    slug: 'yanji',
+    provinceSlug: 'jilin',
+    name: 'Yanji',
+    nameZh: '延吉',
+    pinyin: 'Yánjí',
+    tagline: 'Korean-Chinese cold noodles, charcoal barbecue and a bilingual table.',
+    intro: [
+      'Yanji is the capital of the Yanbian Korean Autonomous Prefecture, close to the Tumen River and the border with North Korea. Street signs are in Chinese and Korean, and the local table is Korean-Chinese rather than either mainland Chinese or Seoul-style Korean.',
+      'The signature bowl is Yanbian cold noodles: buckwheat or starch noodles in a chilled beef broth, topped with sliced beef, a boiled egg, cucumber, pear and a spoonful of chili paste. It is sweet, sour, cold and savory at once, and locals often eat it after barbecue rather than instead of it.',
+      'Yanji is compact enough to explore on foot. The West Market is the best place to see the pantry — kimchi, dried fish, rice cakes, chili powder and dozens of cold-noodle shops — while the streets around Yanbian University have the densest concentration of cheap student restaurants.'
+    ],
+    heroImage: '/images/yanji-city.jpg',
+    heroAlt: 'A bowl of Yanbian cold noodles with egg, beef and iced broth',
+    heroCreditFile: 'yanji-city.jpg',
+    plan: {
+      title: 'Cold noodles at lunch, barbecue at dinner.',
+      body: 'Order one bowl of cold noodles per person and share a plate of marinated beef at dinner. Cut the noodles with the scissors provided, add vinegar and mustard to taste, and finish with rice wine or a bowl of the cold broth.'
+    },
+    quickFacts: [
+      { label: 'Suggested stay', value: '2 days' },
+      { label: 'Budget', value: '¥' },
+      { label: 'Heat', value: '3/5' },
+      { label: 'English menus', value: 'Rare' }
+    ],
+    topDishSlugs: ['yanbian-cold-noodles'],
+    mustEat: [
+      {
+        name: 'Yanbian cold noodles',
+        nameZh: '延边冷面',
+        note: 'Chilled buckwheat noodles in beef broth with egg, beef and pear; add vinegar and mustard at the table.'
+      },
+      {
+        name: 'Stone-bowl rice',
+        nameZh: '石锅拌饭',
+        note: 'Rice, vegetables, beef and egg in a hot stone bowl; scrape the crisp rice from the bottom.'
+      },
+      {
+        name: 'Yanbian barbecue',
+        nameZh: '延边烤肉',
+        note: 'Marinated beef grilled at the table, wrapped in lettuce with garlic and fermented bean paste.'
+      },
+      {
+        name: 'Korean blood sausage',
+        nameZh: '米肠',
+        note: 'Rice-stuffed sausage sliced and pan-fried; mild, savory and often served with cold noodles.'
+      },
+      {
+        name: 'Rice cakes',
+        nameZh: '打糕',
+        note: 'Pounded glutinous rice coated in soybean powder or red bean; chewy and lightly sweet.'
+      }
+    ],
+    restaurantSlugs: [],
+    neighborhoods: [
+      {
+        name: 'West Market',
+        description: 'A dense indoor market for kimchi, dried fish, rice cakes and cold-noodle lunches.'
+      },
+      {
+        name: 'Yanbian University',
+        description: 'Student streets with cheap barbecue, noodles, cafes and late-night snacks.'
+      },
+      {
+        name: 'People’s Park',
+        description: 'A central walking area with bakeries, Korean-Chinese restaurants and coffee shops.'
+      }
+    ],
+    practicalTips: [
+      'Cold noodles arrive with scissors; cut them into shorter lengths before mixing.',
+      'The broth is usually beef-based and served with ice. Ask for no ice if you prefer it less cold.',
+      'At barbecue restaurants, the grill is usually self-service; lettuce, garlic and dipping sauces are refilled on request.',
+      'Many menus are bilingual in Chinese and Korean, but English is uncommon outside hotels.',
+      'Weekend dinner queues start early; eat before 6pm or book a table.'
+    ],
+    faq: [
+      {
+        q: 'Is Yanji food the same as Korean food?',
+        a: 'No. It is Korean-Chinese cooking shaped by the border region, with local ingredients and a stronger beef and mutton profile than Seoul-style food.'
+      },
+      {
+        q: 'What makes Yanbian cold noodles different?',
+        a: 'The noodles are springy and starch-based, the broth is chilled and beefy, and the bowl is finished with beef, egg, pear, cucumber and chili paste.'
+      },
+      {
+        q: 'Can vegetarians eat well in Yanji?',
+        a: 'It is possible but not easy. Many broths, kimchi and banchan contain meat, fish sauce or anchovy; ask specifically and choose vegetable dishes.'
+      },
+      {
+        q: 'Do I need to speak Korean in Yanji?',
+        a: 'No. Mandarin is the main language and signs are usually bilingual. English is limited, so a translation app helps.'
+      }
+    ],
+    mapQuery: 'Yanji, Yanbian, Jilin, China',
     lastVerified: null,
     dataStatus: 'editorial'
   },
@@ -3870,6 +3969,17 @@ export const cities: City[] = [
     dataStatus: 'editorial'
   }
 ];
+
+export const cities: City[] = cityData.map((city) => {
+  const hero = cityHero(city.slug);
+  const topDishSlugs =
+    city.topDishSlugs.length > 0 ? city.topDishSlugs : (cityTopDishSlugs[city.slug] ?? []);
+  return {
+    ...city,
+    ...(city.heroImage || !hero ? {} : hero),
+    topDishSlugs
+  };
+});
 
 export function citiesForProvince(provinceSlug: string): City[] {
   return cities.filter((city) => city.provinceSlug === provinceSlug);

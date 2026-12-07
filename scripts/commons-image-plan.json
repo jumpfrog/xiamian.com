@@ -1,0 +1,141 @@
+{
+  "province": [
+    { "target": "beijing-hero", "title": "File:Peking duck by Mr Wabu in Beijing.jpg" },
+    {
+      "target": "tianjin-hero",
+      "title": "File:Preparing Jianbing in Binhai, Tianjin (20191006080631).jpg"
+    },
+    {
+      "target": "hebei-hero",
+      "title": "File:Donkey sandwich, Baoding style (20160310111719).jpg"
+    },
+    { "target": "shanxi-hero", "title": "File:DaoXiaoMian at Laoling 2025.jpg" },
+    {
+      "target": "inner-mongolia-hero",
+      "title": "File:Hohhot.Süütei tsai et bonbons.jpg"
+    },
+    { "target": "liaoning-hero", "title": "File:Mud Brazier BBQ in Shenyang.jpg" },
+    {
+      "target": "jilin-hero",
+      "title": "File:Yanji-style mul-naengmyeon at Qiaotou (20190610190649).jpg"
+    },
+    { "target": "heilongjiang-hero", "title": "File:China Harbin Hongchang Sausages.jpg" },
+    { "target": "shanghai-hero", "title": "File:2023-07-08 湖州生煎馒头.jpg" },
+    { "target": "jiangsu-hero", "title": "File:Nanjing Salted Duck.jpg" },
+    { "target": "zhejiang-hero", "title": "File:Dongpo pork (a Hangzhou dish).jpg" },
+    { "target": "anhui-hero", "title": "File:Fermented mandarin fish.jpg" },
+    {
+      "target": "fujian-hero",
+      "title": "File:Buddha jumps over the wall at Jingrong (20161203135907).jpg"
+    },
+    { "target": "jiangxi-hero", "title": "File:Nanchang Banfen (20251205 085026).jpg" },
+    { "target": "shandong-hero", "title": "File:葱烧海参 001.jpg" },
+    { "target": "henan-hero", "title": "File:20210708 Henan-style Hulatang.jpg" },
+    { "target": "hubei-hero", "title": "File:热干面.jpg" },
+    { "target": "hunan-hero", "title": "File:Changsha Stinky Tofu.jpg" },
+    { "target": "guangxi-hero", "title": "File:Guilin mifan.jpg" },
+    { "target": "hainan-hero", "title": "File:Hainanese chicken rice.jpg" },
+    { "target": "hong-kong-hero", "title": "File:Pineapple buns.jpg" },
+    { "target": "macau-hero", "title": "File:Portuguese egg tart in Macau.jpg" },
+    {
+      "target": "taiwan-hero",
+      "title": "File:Taiwanese beef noodle soup, Taipei, May 2019.jpg"
+    },
+    { "target": "chongqing-hero", "title": "File:重庆小面 - 2024-05-25.jpg" },
+    { "target": "guizhou-hero", "title": "File:酸汤牛肉.jpg" },
+    { "target": "yunnan-hero", "title": "File:云南过桥米线.jpg" },
+    { "target": "tibet-hero", "title": "File:Steamed momos - Tibetan cuisine.jpg" },
+    { "target": "gansu-hero", "title": "File:兰州牛肉面.jpg" },
+    {
+      "target": "qinghai-hero",
+      "title": "File:Laochao Paozhang at a restaurant in Xining (20230927123255).jpg"
+    },
+    { "target": "ningxia-hero", "title": "File:Sagebrush noodles.jpg" },
+    { "target": "xinjiang-hero", "title": "File:小吃街大盘鸡.jpg" }
+  ],
+  "city": [
+    { "target": "beijing-city", "title": "File:Peking duck 1.jpg" },
+    { "target": "tianjin-city", "title": "File:Jianbing Guozi 20180623.jpg" },
+    {
+      "target": "shijiazhuang-city",
+      "title": "File:Donkey sandwich, Hejian style (20160220143311).jpg"
+    },
+    { "target": "taiyuan-city", "title": "File:Sliced noodles.jpg" },
+    {
+      "target": "hohhot-city",
+      "title": "File:Suutei tsai at Inner Mongolia Jinjiang International Hotel (20171007092308).jpg"
+    },
+    {
+      "target": "shenyang-city",
+      "title": "File:Jijia and Chenmian at Lao Si Ji, Yunfeng St, Shenyang (20260121193400).jpg"
+    },
+    {
+      "target": "changchun-city",
+      "title": "File:Guilin Road Food Street in Changchun.jpg"
+    },
+    { "target": "harbin-city", "title": "File:China Harbin Chunbing Pancakes.jpg" },
+    {
+      "target": "nanjing-city",
+      "title": "File:Duck blood and vermicelli soup and salted duck.jpg"
+    },
+    { "target": "suzhou-city", "title": "File:苏式汤面.JPG" },
+    {
+      "target": "yangzhou-city",
+      "title": "File:Hung Hom Station Maxim's MX Yangzhou fried rice 11-01-2023.jpg"
+    },
+    { "target": "hangzhou-city", "title": "File:Huangzhou Dongpo Pork (with chestnuts).jpg" },
+    { "target": "hefei-city", "title": "File:Anhui-style stinky tofu.jpg" },
+    {
+      "target": "fuzhou-city",
+      "title": "File:Fuzhou fishballs and miscellaneous (20150810183946).JPG"
+    },
+    { "target": "xiamen-city", "title": "File:20230131 Seafood Shacha Noodle.jpg" },
+    {
+      "target": "quanzhou-city",
+      "title": "File:Mī-suànn-kôo in Quanzhou (20200929220207).jpg"
+    },
+    { "target": "nanchang-city", "title": "File:瓦罐汤 20150119 085552.jpg" },
+    { "target": "jinan-city", "title": "File:山东济南的一份把子肉卷煎米饭.jpg" },
+    { "target": "qingdao-city", "title": "File:铲子海鲜 Chan haixian(seafood).jpg" },
+    { "target": "zhengzhou-city", "title": "File:胡辣汤.jpg" },
+    { "target": "luoyang-city", "title": "File:Mu dan yan cai(牡丹燕菜).jpg" },
+    { "target": "kaifeng-city", "title": "File:Steamed soup buns of Kaifeng.jpg" },
+    { "target": "wuhan-city", "title": "File:Hot Dry Noodles.jpg" },
+    { "target": "changsha-city", "title": "File:Stinky tofu, Chili Garden (Huogong Palace).jpg" },
+    {
+      "target": "nanning-city",
+      "title": "File:Laoyoufen with beef at Wanguo Restaurant, Nanning (20240216205412).jpg"
+    },
+    { "target": "guilin-city", "title": "File:桂林米粉(Guilin Rice Noodle ).jpg" },
+    { "target": "haikou-city", "title": "File:Breakfast noodles in Haikou - 01.jpg" },
+    { "target": "guiyang-city", "title": "File:丝娃娃 (28664736712).jpg" },
+    { "target": "kunming-city", "title": "File:过桥米线-云南昆明 02.jpg" },
+    { "target": "dali-city", "title": "File:Foods in Dali 20240310-01.jpg" },
+    { "target": "lhasa-city", "title": "File:Thupka with Momo - Tibetan Sytle.JPG" },
+    { "target": "lanzhou-city", "title": "File:Lanzhou beef noodles soup - panoramio.jpg" },
+    {
+      "target": "xining-city",
+      "title": "File:Gan Lamian at a restaurant in Xining (20230927123211).jpg"
+    },
+    { "target": "yinchuan-city", "title": "File:Sagebrush noodles.jpg" },
+    { "target": "urumqi-city", "title": "File:新疆羊肉串.jpg" },
+    { "target": "hong-kong-city", "title": "File:Pineapple bun in breakfast.jpg" },
+    {
+      "target": "macau-city",
+      "title": "File:Koi Kei Bakery Portuguese Custard Tart 23-08-2024.jpg"
+    },
+    {
+      "target": "taipei-city",
+      "title": "File:Taiwanese Beef Noodle Soup from 穆記牛肉麵 MuJI Beef Noodles Soup in Taipei.jpg"
+    },
+    { "target": "yanji-city", "title": "File:延边式冷面.jpg" },
+    {
+      "target": "shanghai-city",
+      "title": "File:2022-09-03 Sheng Jian Bao - Shanghai Pan-Fried Pork Buns.jpg"
+    },
+    { "target": "chongqing-city", "title": "File:Chongqing hotpot 2.jpg" }
+  ],
+  "dish": [
+    { "target": "braised-haggis", "title": "File:Inner Mongolia braised haggis.jpg" }
+  ]
+}

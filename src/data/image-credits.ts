@@ -1,3 +1,5 @@
+import commonsCredits from './commons-credits.json';
+
 export type ImageCredit = {
   title: string;
   artist: string;
@@ -6,6 +8,7 @@ export type ImageCredit = {
 };
 
 export const imageCredits: Record<string, ImageCredit> = {
+  ...(commonsCredits as Record<string, ImageCredit>),
   'sichuan-hero.jpg': {
     title: 'Hot pot 2',
     artist: '3steph14',

@@ -1,6 +1,7 @@
 import type { Province } from './types';
+import { provinceHero } from './regional-images';
 
-export const provinces: Province[] = [
+const provinceData: Province[] = [
   {
     slug: 'beijing',
     name: 'Beijing',
@@ -13,7 +14,7 @@ export const provinces: Province[] = [
       'The wider repertoire reflects a capital that imported cooks: court banquet dishes, Hui Muslim beef and lamb, Shandong-style wheat, and a winter tradition of mutton hotpot. Look for old neighborhood restaurants rather than landmark addresses.'
     ],
     cuisineTags: ['Roast', 'Wheat', 'Mutton', 'Breakfast'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['peking-duck'],
     dishHighlights: [
       {
         name: 'Peking duck',
@@ -79,7 +80,7 @@ export const provinces: Province[] = [
       'Beyond breakfast, look for goubuli-style baozi, sweet fried mahua, and guobacai — chewy rice sheets in a savory gravy. The old concessions also left a bakery and coffee habit that sits oddly beside the steamed buns.'
     ],
     cuisineTags: ['Breakfast', 'Wheat', 'Seafood', 'Street food'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['jianbing'],
     dishHighlights: [
       {
         name: 'Jianbing guozi',
@@ -145,7 +146,7 @@ export const provinces: Province[] = [
       'Baoding is known for donkey burgers, Chengde for dishes influenced by the imperial summer court, and the coast around Qinhuangdao for seafood. This is plain, salty, filling food rather than banquet showmanship.'
     ],
     cuisineTags: ['Wheat', 'Lamb', 'Rustic', 'Coastal'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['donkey-burger'],
     dishHighlights: [
       {
         name: 'Donkey burger',
@@ -211,7 +212,7 @@ export const provinces: Province[] = [
       'Taiyuan and Pingyao are the easiest places to eat: knife-cut noodles, oat rolls, and beef braised until it slices cleanly. The dry climate and coal history also shaped a cuisine of pickles, grains and long-simmered sauces.'
     ],
     cuisineTags: ['Vinegar', 'Wheat', 'Noodles', 'Rustic'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['knife-cut-noodles'],
     dishHighlights: [
       {
         name: 'Daoxiao mian',
@@ -277,7 +278,7 @@ export const provinces: Province[] = [
       'Hohhot is the easiest introduction, with dairy shops, lamb restaurants and a strong breakfast culture. In the east, near Hulunbuir, the influence of northeast China appears in dumplings and pickles.'
     ],
     cuisineTags: ['Lamb', 'Dairy', 'Grilled', 'Nomadic'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['braised-haggis'],
     dishHighlights: [
       {
         name: 'Hand-held mutton',
@@ -409,7 +410,7 @@ export const provinces: Province[] = [
       'In Changchun and the rest of the province, the food is northeastern: stews, dumplings, corn and preserved vegetables. The best reason to come is the Korean-Chinese table, which is different from the food in Seoul.'
     ],
     cuisineTags: ['Korean-Chinese', 'Cold noodles', 'Pickles', 'Stew'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['yanbian-cold-noodles'],
     dishHighlights: [
       {
         name: 'Yanbian cold noodles',
@@ -437,7 +438,7 @@ export const provinces: Province[] = [
         note: 'A simple, sweet breakfast porridge in rural areas.'
       }
     ],
-    citySlugs: ['changchun'],
+    citySlugs: ['changchun', 'yanji'],
     heroImage: '',
     heroAlt: 'Illustrated guide to Jilin food',
     heroCreditFile: '',
@@ -541,7 +542,7 @@ export const provinces: Province[] = [
       'Breakfast is the best entry point: soy milk, rice rolls, scallion pancakes and steamed buns, eaten standing or at a narrow counter. For dinner, look for benbang restaurants rather than the skyline.'
     ],
     cuisineTags: ['Soup dumplings', 'Sweet', 'Seafood', 'Breakfast'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['shengjianbao'],
     dishHighlights: [
       {
         name: 'Xiaolongbao',
@@ -1069,7 +1070,7 @@ export const provinces: Province[] = [
       'The province is also known for doupi, a sticky-rice cake wrapped in bean skin, and for lotus root soup simmered with pork ribs. In summer, crayfish takes over the night markets.'
     ],
     cuisineTags: ['Freshwater', 'Sesame', 'Breakfast', 'Night market'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['hot-dry-noodles'],
     dishHighlights: [
       {
         name: 'Hot dry noodles',
@@ -1135,7 +1136,7 @@ export const provinces: Province[] = [
       'Changsha is the capital of the style and a night-market city: stinky tofu, rice noodles and stir-fries that arrive fast and hot. The countryside adds cured meat and mountain vegetables.'
     ],
     cuisineTags: ['Chili', 'Smoked', 'Rice noodles', 'Night market'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['changsha-stinky-tofu'],
     dishHighlights: [
       {
         name: 'Stinky tofu',
@@ -1257,7 +1258,7 @@ export const provinces: Province[] = [
       'Guilin is the traveler’s base, but the food is spread across the province: sour bamboo shoots in Liuzhou, coconut and seafood on the coast, and Zhuang rice dishes inland.'
     ],
     cuisineTags: ['Rice noodles', 'Sour', 'Fermented', 'Minority'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['guilin-rice-noodles'],
     dishHighlights: [
       {
         name: 'Guilin rice noodles',
@@ -1389,7 +1390,7 @@ export const provinces: Province[] = [
       'Start with breakfast: pineapple buns, milk tea and scrambled-egg sandwiches. Then move to roast goose, wonton noodles and a proper dim sum lunch.'
     ],
     cuisineTags: ['Dim sum', 'Roast', 'Tea', 'Street food'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['pineapple-bun'],
     dishHighlights: [
       {
         name: 'Dim sum',
@@ -1455,7 +1456,7 @@ export const provinces: Province[] = [
       'The old streets are dense with bakeries and small restaurants. Eat across a day: a custard tart in the morning, a pork chop bun at lunch and a Portuguese-Cantonese dinner.'
     ],
     cuisineTags: ['Fusion', 'Bakery', 'Portuguese', 'Street food'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['macanese-egg-tart'],
     dishHighlights: [
       {
         name: 'Egg tart',
@@ -1587,7 +1588,7 @@ export const provinces: Province[] = [
       'The hotpot here is different from Chengdu’s: stronger, beefier, and often cooked with beef tallow. Order a divided pot if you need mild, and build a dipping sauce with sesame oil and garlic.'
     ],
     cuisineTags: ['Hotpot', 'Chili', 'Noodles', 'Street food'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['chongqing-hotpot'],
     dishHighlights: [
       {
         name: 'Chongqing hotpot',
@@ -1775,7 +1776,7 @@ export const provinces: Province[] = [
       'Kunming is the practical base, Dali and Lijiang are the traveler’s circuit, and the south has Dai cooking with lemongrass and coconut. Crossing-the-bridge noodles are a ritual as much as a dish.'
     ],
     cuisineTags: ['Mushrooms', 'Rice noodles', 'Dairy', 'Minority'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['crossing-the-bridge-noodles'],
     dishHighlights: [
       {
         name: 'Crossing-the-bridge noodles',
@@ -1963,7 +1964,7 @@ export const provinces: Province[] = [
       'Lanzhou beef noodles are the most famous bowl in the province, but the route west adds cumin lamb, donkey meat and Zhangye noodles. The food gets simpler and meatier as you move toward Xinjiang.'
     ],
     cuisineTags: ['Lamb', 'Wheat', 'Halal', 'Noodles'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['lanzhou-beef-noodles'],
     dishHighlights: [
       {
         name: 'Lanzhou beef noodles',
@@ -2161,7 +2162,7 @@ export const provinces: Province[] = [
       'Urumqi has the widest choice, but the best food is often in smaller towns along the Silk Road. Order big plate chicken, lamb skewers and hand-pulled noodles; finish with melon.'
     ],
     cuisineTags: ['Lamb', 'Cumin', 'Halal', 'Silk Road'],
-    signatureDishSlugs: [],
+    signatureDishSlugs: ['xinjiang-lamb-skewers'],
     dishHighlights: [
       {
         name: 'Lamb skewers',
@@ -2216,6 +2217,11 @@ export const provinces: Province[] = [
     dataStatus: 'editorial'
   }
 ];
+
+export const provinces: Province[] = provinceData.map((province) => {
+  const hero = provinceHero(province.slug);
+  return province.heroImage || !hero ? province : { ...province, ...hero };
+});
 
 export function getProvince(slug: string): Province | undefined {
   return provinces.find((province) => province.slug === slug);

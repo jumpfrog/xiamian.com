@@ -7,6 +7,8 @@ const failSimilarity = 0.25;
 const warnSimilarity = 0.15;
 const minimumTotalWords = 450;
 const minimumEditorialWords = 150;
+const dishMinimumTotalWords = 450;
+const dishMinimumEditorialWords = 220;
 
 function walk(directory) {
   return readdir(directory, { withFileTypes: true }).then(async (entries) => {
@@ -86,6 +88,7 @@ function jaccard(a, b) {
 
 function family(pathname) {
   const parts = pathname.split('/').filter(Boolean);
+  if (parts[0] === 'dishes') return parts.length === 2 ? 'dish' : null;
   if (parts[0] !== 'provinces') return null;
   return parts.length === 2 ? 'province' : parts.length === 3 ? 'city' : null;
 }
@@ -115,9 +118,12 @@ for (const file of files) {
   });
 }
 
-const thin = pages.filter(
-  (page) => page.totalWords < minimumTotalWords || page.words < minimumEditorialWords
-);
+const thin = pages.filter((page) => {
+  const totalFloor = page.family === 'dish' ? dishMinimumTotalWords : minimumTotalWords;
+  const editorialFloor =
+    page.family === 'dish' ? dishMinimumEditorialWords : minimumEditorialWords;
+  return page.totalWords < totalFloor || page.words < editorialFloor;
+});
 const duplicateDescriptions = new Map();
 for (const page of pages) {
   const key = page.description.trim();
@@ -129,7 +135,7 @@ const duplicateDescriptionGroups = [...duplicateDescriptions.values()].filter(
 );
 
 const similarPairs = [];
-for (const pageFamily of ['province', 'city']) {
+for (const pageFamily of ['province', 'city', 'dish']) {
   const group = pages.filter((page) => page.family === pageFamily);
   for (let left = 0; left < group.length; left += 1) {
     for (let right = left + 1; right < group.length; right += 1) {
@@ -149,7 +155,7 @@ similarPairs.sort((a, b) => b.score - a.score);
 const wordCounts = pages.map((page) => page.words).sort((a, b) => a - b);
 const median = wordCounts[Math.floor(wordCounts.length / 2)] ?? 0;
 
-console.log(`Audited ${pages.length} province/city pages.`);
+console.log(`Audited ${pages.length} province, city and dish pages.`);
 console.log(
   `Editorial words: min ${wordCounts[0] ?? 0}, median ${median}, max ${wordCounts.at(-1) ?? 0}.`
 );
@@ -173,7 +179,8 @@ const failures = [];
 if (thin.length > 0) {
   failures.push(
     `${thin.length} page(s) below the content floor ` +
-      `(${minimumTotalWords} total / ${minimumEditorialWords} editorial words):\n` +
+      `(${minimumTotalWords} total / ${minimumEditorialWords} editorial for province and city; ` +
+      `${dishMinimumTotalWords} total / ${dishMinimumEditorialWords} editorial for dishes):\n` +
       thin
         .sort((a, b) => a.words - b.words)
         .slice(0, 12)

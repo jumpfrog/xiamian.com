@@ -1,0 +1,440 @@
+{
+  "anhui-hero.jpg": {
+    "title": "Fermented mandarin fish",
+    "artist": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fermented_mandarin_fish.jpg"
+  },
+  "beijing-city.jpg": {
+    "title": "Peking duck 1",
+    "artist": "Pauloleong2002",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peking_duck_1.jpg"
+  },
+  "beijing-hero.jpg": {
+    "title": "Peking duck by Mr Wabu in Beijing",
+    "artist": "Mr Wabu",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peking_duck_by_Mr_Wabu_in_Beijing.jpg"
+  },
+  "braised-haggis.jpg": {
+    "title": "Inner Mongolia braised haggis",
+    "artist": "Fumikas Sagisavas",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Inner_Mongolia_braised_haggis.jpg"
+  },
+  "changchun-city.jpg": {
+    "title": "Guilin Road Food Street in Changchun",
+    "artist": "JacobLyu",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Guilin_Road_Food_Street_in_Changchun.jpg"
+  },
+  "changsha-city.jpg": {
+    "title": "Stinky tofu, Chili Garden (Huogong Palace)",
+    "artist": "Huangdan2060",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stinky_tofu,_Chili_Garden_(Huogong_Palace).jpg"
+  },
+  "chongqing-city.jpg": {
+    "title": "Chongqing hotpot 2",
+    "artist": "Hawyih",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chongqing_hotpot_2.jpg"
+  },
+  "chongqing-hero.jpg": {
+    "title": "重庆小面 - 2024-05-25",
+    "artist": "瑞丽江的河水",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E5%B0%8F%E9%9D%A2_-_2024-05-25.jpg"
+  },
+  "dali-city.jpg": {
+    "title": "Foods in Dali 20240310-01",
+    "artist": "中少",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Foods_in_Dali_20240310-01.jpg"
+  },
+  "fujian-hero.jpg": {
+    "title": "Buddha jumps over the wall at Jingrong (20161203135907)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Buddha_jumps_over_the_wall_at_Jingrong_(20161203135907).jpg"
+  },
+  "fuzhou-city.jpg": {
+    "title": "Fuzhou fishballs and miscellaneous (20150810183946)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuzhou_fishballs_and_miscellaneous_(20150810183946).JPG"
+  },
+  "gansu-hero.jpg": {
+    "title": "兰州牛肉面",
+    "artist": "三猎",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2.jpg"
+  },
+  "guangxi-hero.jpg": {
+    "title": "Guilin mifan",
+    "artist": "Popo le Chien",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Guilin_mifan.jpg"
+  },
+  "guilin-city.jpg": {
+    "title": "桂林米粉(Guilin Rice Noodle )",
+    "artist": "Flickr user gigijin",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89(Guilin_Rice_Noodle_).jpg"
+  },
+  "guiyang-city.jpg": {
+    "title": "丝娃娃 (28664736712)",
+    "artist": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%9D%E5%A8%83%E5%A8%83_(28664736712).jpg"
+  },
+  "guizhou-hero.jpg": {
+    "title": "酸汤牛肉",
+    "artist": "Leeinm",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%85%B8%E6%B1%A4%E7%89%9B%E8%82%89.jpg"
+  },
+  "haikou-city.jpg": {
+    "title": "Breakfast noodles in Haikou - 01",
+    "artist": "Anna Frodesiak",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Breakfast_noodles_in_Haikou_-_01.jpg"
+  },
+  "hainan-hero.jpg": {
+    "title": "Hainanese chicken rice",
+    "artist": "Misaochan",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice.jpg"
+  },
+  "hangzhou-city.jpg": {
+    "title": "Huangzhou Dongpo Pork (with chestnuts)",
+    "artist": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Huangzhou_Dongpo_Pork_(with_chestnuts).jpg"
+  },
+  "harbin-city.jpg": {
+    "title": "China Harbin Chunbing Pancakes",
+    "artist": "Lennartbj",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:China_Harbin_Chunbing_Pancakes.jpg"
+  },
+  "hebei-hero.jpg": {
+    "title": "Donkey sandwich, Baoding style (20160310111719)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Donkey_sandwich,_Baoding_style_(20160310111719).jpg"
+  },
+  "hefei-city.jpg": {
+    "title": "Anhui-style stinky tofu",
+    "artist": "Mx. Granger",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anhui-style_stinky_tofu.jpg"
+  },
+  "heilongjiang-hero.jpg": {
+    "title": "China Harbin Hongchang Sausages",
+    "artist": "Lennartbj",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:China_Harbin_Hongchang_Sausages.jpg"
+  },
+  "henan-hero.jpg": {
+    "title": "20210708 Henan-style Hulatang",
+    "artist": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20210708_Henan-style_Hulatang.jpg"
+  },
+  "hohhot-city.jpg": {
+    "title": "Suutei tsai at Inner Mongolia Jinjiang International Hotel (20171007092308)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Suutei_tsai_at_Inner_Mongolia_Jinjiang_International_Hotel_(20171007092308).jpg"
+  },
+  "hong-kong-city.jpg": {
+    "title": "Pineapple bun in breakfast",
+    "artist": "Geoffreyrabbit",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pineapple_bun_in_breakfast.jpg"
+  },
+  "hong-kong-hero.jpg": {
+    "title": "Pineapple buns",
+    "artist": "Party Lin",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pineapple_buns.jpg"
+  },
+  "hubei-hero.jpg": {
+    "title": "热干面",
+    "artist": "Nature42",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%83%AD%E5%B9%B2%E9%9D%A2.jpg"
+  },
+  "hunan-hero.jpg": {
+    "title": "Changsha Stinky Tofu",
+    "artist": "Lennartbj",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Changsha_Stinky_Tofu.jpg"
+  },
+  "inner-mongolia-hero.jpg": {
+    "title": "Hohhot.Süütei tsai et bonbons",
+    "artist": "Popolon",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hohhot.S%C3%BC%C3%BCtei_tsai_et_bonbons.jpg"
+  },
+  "jiangsu-hero.jpg": {
+    "title": "Nanjing Salted Duck",
+    "artist": "AddisWang",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nanjing_Salted_Duck.jpg"
+  },
+  "jiangxi-hero.jpg": {
+    "title": "Nanchang Banfen (20251205 085026)",
+    "artist": "Nagae Iku",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nanchang_Banfen_(20251205_085026).jpg"
+  },
+  "jilin-hero.jpg": {
+    "title": "Yanji-style mul-naengmyeon at Qiaotou (20190610190649)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yanji-style_mul-naengmyeon_at_Qiaotou_(20190610190649).jpg"
+  },
+  "jinan-city.jpg": {
+    "title": "山东济南的一份把子肉卷煎米饭",
+    "artist": "Suginami",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E4%B8%9C%E6%B5%8E%E5%8D%97%E7%9A%84%E4%B8%80%E4%BB%BD%E6%8A%8A%E5%AD%90%E8%82%89%E5%8D%B7%E7%85%8E%E7%B1%B3%E9%A5%AD.jpg"
+  },
+  "kaifeng-city.jpg": {
+    "title": "Steamed soup buns of Kaifeng",
+    "artist": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steamed_soup_buns_of_Kaifeng.jpg"
+  },
+  "kunming-city.jpg": {
+    "title": "过桥米线-云南昆明 02",
+    "artist": "tak.wing",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%BF%87%E6%A1%A5%E7%B1%B3%E7%BA%BF-%E4%BA%91%E5%8D%97%E6%98%86%E6%98%8E_02.jpg"
+  },
+  "lanzhou-city.jpg": {
+    "title": "Lanzhou beef noodles soup - panoramio",
+    "artist": "Jiaqian AirplaneFan",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lanzhou_beef_noodles_soup_-_panoramio.jpg"
+  },
+  "lhasa-city.jpg": {
+    "title": "Thupka with Momo - Tibetan Sytle",
+    "artist": "Drsoumyadeepb",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thupka_with_Momo_-_Tibetan_Sytle.JPG"
+  },
+  "liaoning-hero.jpg": {
+    "title": "Mud Brazier BBQ in Shenyang",
+    "artist": "Ecabal",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mud_Brazier_BBQ_in_Shenyang.jpg"
+  },
+  "luoyang-city.jpg": {
+    "title": "Mu dan yan cai(牡丹燕菜)",
+    "artist": "Roci xu",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mu_dan_yan_cai(%E7%89%A1%E4%B8%B9%E7%87%95%E8%8F%9C).jpg"
+  },
+  "macau-city.jpg": {
+    "title": "Koi Kei Bakery Portuguese Custard Tart 23-08-2024",
+    "artist": "LN9267",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koi_Kei_Bakery_Portuguese_Custard_Tart_23-08-2024.jpg"
+  },
+  "macau-hero.jpg": {
+    "title": "Portuguese egg tart in Macau",
+    "artist": "Pauloleong2002",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Portuguese_egg_tart_in_Macau.jpg"
+  },
+  "nanchang-city.jpg": {
+    "title": "瓦罐汤 20150119 085552",
+    "artist": "Qa003qa003",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%93%A6%E7%BD%90%E6%B1%A4_20150119_085552.jpg"
+  },
+  "nanjing-city.jpg": {
+    "title": "Duck blood and vermicelli soup and salted duck",
+    "artist": "Yumeto",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Duck_blood_and_vermicelli_soup_and_salted_duck.jpg"
+  },
+  "nanning-city.jpg": {
+    "title": "Laoyoufen with beef at Wanguo Restaurant, Nanning (20240216205412)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laoyoufen_with_beef_at_Wanguo_Restaurant,_Nanning_(20240216205412).jpg"
+  },
+  "ningxia-hero.jpg": {
+    "title": "Sagebrush noodles",
+    "artist": "Jason M. C., Han",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sagebrush_noodles.jpg"
+  },
+  "qingdao-city.jpg": {
+    "title": "铲子海鲜 Chan haixian(seafood)",
+    "artist": "Suginami",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%93%B2%E5%AD%90%E6%B5%B7%E9%B2%9C_Chan_haixian(seafood).jpg"
+  },
+  "qinghai-hero.jpg": {
+    "title": "Laochao Paozhang at a restaurant in Xining (20230927123255)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laochao_Paozhang_at_a_restaurant_in_Xining_(20230927123255).jpg"
+  },
+  "quanzhou-city.jpg": {
+    "title": "Mī-suànn-kôo in Quanzhou (20200929220207)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M%C4%AB-su%C3%A0nn-k%C3%B4o_in_Quanzhou_(20200929220207).jpg"
+  },
+  "shandong-hero.jpg": {
+    "title": "葱烧海参 001",
+    "artist": "Worldtravelwiki",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82_001.jpg"
+  },
+  "shanghai-city.jpg": {
+    "title": "2022-09-03 Sheng Jian Bao - Shanghai Pan-Fried Pork Buns",
+    "artist": "Maksym Kozlenko",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022-09-03_Sheng_Jian_Bao_-_Shanghai_Pan-Fried_Pork_Buns.jpg"
+  },
+  "shanghai-hero.jpg": {
+    "title": "2023-07-08 湖州生煎馒头",
+    "artist": "源義信",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2023-07-08_%E6%B9%96%E5%B7%9E%E7%94%9F%E7%85%8E%E9%A6%92%E5%A4%B4.jpg"
+  },
+  "shanxi-hero.jpg": {
+    "title": "DaoXiaoMian at Laoling 2025",
+    "artist": "Suginami",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:DaoXiaoMian_at_Laoling_2025.jpg"
+  },
+  "shenyang-city.jpg": {
+    "title": "Jijia and Chenmian at Lao Si Ji, Yunfeng St, Shenyang (20260121193400)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jijia_and_Chenmian_at_Lao_Si_Ji,_Yunfeng_St,_Shenyang_(20260121193400).jpg"
+  },
+  "shijiazhuang-city.jpg": {
+    "title": "Donkey sandwich, Hejian style (20160220143311)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Donkey_sandwich,_Hejian_style_(20160220143311).jpg"
+  },
+  "suzhou-city.jpg": {
+    "title": "苏式汤面",
+    "artist": "Shwangtianyuan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%8B%8F%E5%BC%8F%E6%B1%A4%E9%9D%A2.JPG"
+  },
+  "taipei-city.jpg": {
+    "title": "Taiwanese Beef Noodle Soup from 穆記牛肉麵 MuJI Beef Noodles Soup in Taipei",
+    "artist": "midnightbreakfastcafe",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taiwanese_Beef_Noodle_Soup_from_%E7%A9%86%E8%A8%98%E7%89%9B%E8%82%89%E9%BA%B5_MuJI_Beef_Noodles_Soup_in_Taipei.jpg"
+  },
+  "taiwan-hero.jpg": {
+    "title": "Taiwanese beef noodle soup, Taipei, May 2019",
+    "artist": "NevinThompson",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taiwanese_beef_noodle_soup,_Taipei,_May_2019.jpg"
+  },
+  "taiyuan-city.jpg": {
+    "title": "Sliced noodles",
+    "artist": "Lizixuannn",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sliced_noodles.jpg"
+  },
+  "tianjin-city.jpg": {
+    "title": "Jianbing Guozi 20180623",
+    "artist": "Xrdtj",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jianbing_Guozi_20180623.jpg"
+  },
+  "tianjin-hero.jpg": {
+    "title": "Preparing Jianbing in Binhai, Tianjin (20191006080631)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Preparing_Jianbing_in_Binhai,_Tianjin_(20191006080631).jpg"
+  },
+  "tibet-hero.jpg": {
+    "title": "Steamed momos - Tibetan cuisine",
+    "artist": "Sarkar Sayantan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steamed_momos_-_Tibetan_cuisine.jpg"
+  },
+  "urumqi-city.jpg": {
+    "title": "新疆羊肉串",
+    "artist": "Alpha from Melbourne, Australia",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%96%86%E7%BE%8A%E8%82%89%E4%B8%B2.jpg"
+  },
+  "wuhan-city.jpg": {
+    "title": "Hot Dry Noodles",
+    "artist": "ZhengZhou",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_Dry_Noodles.jpg"
+  },
+  "xiamen-city.jpg": {
+    "title": "20230131 Seafood Shacha Noodle",
+    "artist": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20230131_Seafood_Shacha_Noodle.jpg"
+  },
+  "xining-city.jpg": {
+    "title": "Gan Lamian at a restaurant in Xining (20230927123211)",
+    "artist": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gan_Lamian_at_a_restaurant_in_Xining_(20230927123211).jpg"
+  },
+  "xinjiang-hero.jpg": {
+    "title": "小吃街大盘鸡",
+    "artist": "别管我是谁",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E5%90%83%E8%A1%97%E5%A4%A7%E7%9B%98%E9%B8%A1.jpg"
+  },
+  "yangzhou-city.jpg": {
+    "title": "Hung Hom Station Maxim's MX Yangzhou fried rice 11-01-2023",
+    "artist": "LN9267",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_Maxim%27s_MX_Yangzhou_fried_rice_11-01-2023.jpg"
+  },
+  "yanji-city.jpg": {
+    "title": "延边式冷面",
+    "artist": "UjuiUjuMandan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%BB%B6%E8%BE%B9%E5%BC%8F%E5%86%B7%E9%9D%A2.jpg"
+  },
+  "yinchuan-city.jpg": {
+    "title": "Sagebrush noodles",
+    "artist": "Jason M. C., Han",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sagebrush_noodles.jpg"
+  },
+  "yunnan-hero.jpg": {
+    "title": "云南过桥米线",
+    "artist": "Liuxingy",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E8%BF%87%E6%A1%A5%E7%B1%B3%E7%BA%BF.jpg"
+  },
+  "zhejiang-hero.jpg": {
+    "title": "Dongpo pork (a Hangzhou dish)",
+    "artist": "Pauloleong2002",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dongpo_pork_(a_Hangzhou_dish).jpg"
+  },
+  "zhengzhou-city.jpg": {
+    "title": "胡辣汤",
+    "artist": "Hillocks",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%83%A1%E8%BE%A3%E6%B1%A4.jpg"
+  }
+}

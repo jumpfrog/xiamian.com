@@ -42,13 +42,22 @@ if (!city || !province) {
 
 const path = `/dishes/${dish.slug}/`;
 const restaurants = restaurantsForDish(dish.slug);
-const relatedDishes = dishes
-  .filter(
-    (item) =>
-      item.slug !== dish.slug &&
-      (item.originCity === dish.originCity || item.originProvince === dish.originProvince)
+const localDishes = dishes.filter(
+  (item) =>
+    item.slug !== dish.slug &&
+    (item.originCity === dish.originCity || item.originProvince === dish.originProvince)
+);
+const relatedDishes = [
+  ...localDishes,
+  ...dishes.filter(
+    (item) => item.slug !== dish.slug && !localDishes.some((local) => local.slug === item.slug)
   )
-  .slice(0, 3);
+].slice(0, 3);
+const relatedTitle = localDishes.some((item) => item.originCity === dish.originCity)
+  ? `Related dishes from ${city.name}.`
+  : localDishes.length > 0
+    ? `More dishes from ${province.name}.`
+    : 'More Chinese dishes to explore.';
 const substitutions =
   dish.recipe?.ingredients.filter((ingredient) => ingredient.substitution) ?? [];
 const homeFriendly =
@@ -74,7 +83,39 @@ const restaurantOnlyReasons: Record<string, string> = {
   'roast-goose':
     'Cantonese roast goose needs air-drying, a hanging oven and a whole bird. It is a specialist restaurant dish, not a weeknight project.',
   'char-siu':
-    'The lacquered edge comes from a hot hanging roast and a carefully balanced marinade. Home ovens can approximate it, but rarely with the same texture.'
+    'The lacquered edge comes from a hot hanging roast and a carefully balanced marinade. Home ovens can approximate it, but rarely with the same texture.',
+  'peking-duck':
+    'The duck needs air-drying, a maltose glaze and a specialist oven to crisp the skin without drying the meat. Carving is part of the service, not a home-kitchen step.',
+  jianbing:
+    'The batter has to spread thin on a very hot griddle, and the crisp filling must stay crunchy until the first bite. A domestic pan can make a crepe, but not the same street-side texture.',
+  'donkey-burger':
+    'The bread depends on layered dough and a hot bake, while the donkey meat needs a long braise and careful slicing. Both are shop crafts that reward volume and repetition.',
+  'knife-cut-noodles':
+    'The dough must be stiff enough to hold its shape while a curved blade shaves strips into boiling water. The technique is simple to describe and difficult to do evenly.',
+  'hot-dry-noodles':
+    'The noodles are par-cooked, cooled and oiled before a final dip in boiling water, and the sesame paste must be loosened to the right consistency. The timing is harder than the ingredient list suggests.',
+  'changsha-stinky-tofu':
+    'The black crust comes from a fermented brine that takes time and careful management. Without that fermentation, deep-fried tofu is just tofu.',
+  'guilin-rice-noodles':
+    'Fresh rice noodles and a dark braising sauce are the foundation, and the meat toppings are sliced and combined in a specific order. The bowl depends on shop-scale preparation.',
+  'crossing-the-bridge-noodles':
+    'The broth must arrive hot enough to cook raw meat at the table, and the toppings are added in a precise order. Recreating that safely at home takes more equipment than the dish suggests.',
+  'lanzhou-beef-noodles':
+    'Hand-pulling noodles to order takes years of practice, and the clear beef broth is built on a long simmer and careful skimming. This is a specialist shop dish.',
+  'xinjiang-lamb-skewers':
+    'The fat-to-lean ratio, charcoal heat and timing are the whole dish. A home grill can approximate it, but the skewers are best eaten standing near the fire.',
+  'yanbian-cold-noodles':
+    'The noodles need a springy buckwheat or starch dough, and the broth must be chilled without losing its beefy depth. The balance of sweet, sour and cold is easier to order than to reproduce.',
+  shengjianbao:
+    'The bun needs a yeast-raised dough, a soup-filled pork filling and a heavy pan that can crisp the bottom without burning the top. The timing is a restaurant skill.',
+  'chongqing-hotpot':
+    'The broth is built on beef tallow, dried chili and a long list of aromatics, and the meal depends on a table-full of raw ingredients and precise cooking times. It is a social format, not a single recipe.',
+  'pineapple-bun':
+    'The crackly topping has to stay distinct from the soft bun during baking, which depends on dough temperature and oven timing. Bakery trays do it better than a home oven.',
+  'macanese-egg-tart':
+    'Laminated pastry and a custard that caramelizes without curdling require a baker’s timing. The tarts are also best within hours of baking.',
+  'braised-haggis':
+    'The offal must be cleaned meticulously and simmered in stages so each part keeps its texture. The dish is a butcher-and-broth craft rather than a quick home stew.'
 };
 const restaurantOnlyReason =
   restaurantOnlyReasons[dish.slug] ??
@@ -200,9 +241,9 @@ const title = dish.recipe
           <section class="content-section" id="about">
             <p class="eyebrow">What is it?</p>
             <h2>{dish.name}, without the menu guessing.</h2>
-            {dish.intro.map((paragraph) => <p class="copy copy--large">{paragraph}</p>)}
+            {dish.intro.map((paragraph) => <p class="copy copy--large" data-audit>{paragraph}</p>)}
             <h3>Where the dish comes from</h3>
-            {dish.story.map((paragraph) => <p class="copy">{paragraph}</p>)}
+            {dish.story.map((paragraph) => <p class="copy" data-audit>{paragraph}</p>)}
             <div class="tag-row" style="margin-top: 0.8rem;">
               {dish.dietary.map((item) => <span class="tag">{item}</span>)}
             </div>
@@ -242,8 +283,8 @@ const title = dish.recipe
               <div class="recipe-only">
                 <p class="eyebrow">Restaurant-only dish</p>
                 <h2>Why we do not have a home recipe yet.</h2>
-                <p>{restaurantOnlyReason}</p>
-                <p>
+                <p data-audit>{restaurantOnlyReason}</p>
+                <p data-audit>
                   The better first step is to eat it in {city.name} and learn the target texture.
                   When a tested home method is ready, this page will add it.
                 </p>
@@ -265,7 +306,7 @@ const title = dish.recipe
               {dish.variations.map((variation) => (
                 <div class="variation-list__item">
                   <h3>{variation.region}</h3>
-                  <p>{variation.description}</p>
+                  <p data-audit>{variation.description}</p>
                 </div>
               ))}
             </div>
@@ -289,14 +330,14 @@ const title = dish.recipe
           <section class="content-section" id="faq">
             <p class="eyebrow">Good questions</p>
             <h2>{dish.name} FAQ</h2>
-            <FaqList items={dish.faq} openFirst />
+            <FaqList items={dish.faq} openFirst audit />
           </section>
 
           <section class="content-section">
             <div class="overview-layout">
               <div>
                 <p class="eyebrow">Keep exploring</p>
-                <h2>Related dishes from {city.name}.</h2>
+                <h2>{relatedTitle}</h2>
                 <div class="grid grid--2">
                   {relatedDishes.map((item) => (
                     <a class="related-link" href={`/dishes/${item.slug}/`}>
